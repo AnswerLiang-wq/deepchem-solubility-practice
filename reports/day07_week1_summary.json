@@ -1,0 +1,157 @@
+{
+  "date": "2026-07-09",
+  "purpose": "Summarize DeepChem Week 1 and choose the next learning direction.",
+  "week1_days": [
+    {
+      "day": 1,
+      "topic": "Environment and orientation",
+      "result": "Created deepchem-practice and verified DeepChem 2.8.0."
+    },
+    {
+      "day": 2,
+      "topic": "Basic tutorial workflow",
+      "result": "Ran SMILES -> featurizer -> Dataset -> splitter -> model -> Metric."
+    },
+    {
+      "day": 3,
+      "topic": "Dataset inspection",
+      "result": "Inspected Dataset X, y, w, and ids."
+    },
+    {
+      "day": 4,
+      "topic": "Featurizers",
+      "result": "Compared fingerprints, descriptors, and graph-style features."
+    },
+    {
+      "day": 5,
+      "topic": "First simple model",
+      "result": "Trained RandomForestRegressor through DeepChem SklearnModel."
+    },
+    {
+      "day": 6,
+      "topic": "TDC vs DeepChem comparison",
+      "result": "Wrote a side-by-side workflow comparison."
+    },
+    {
+      "day": 7,
+      "topic": "Interim summary",
+      "result": "Summarized Week 1 and selected the next direction."
+    }
+  ],
+  "day5_model_snapshot": {
+    "dataset": 5,
+    "feature_shape": [
+      5,
+      128
+    ],
+    "primary_model": "RandomForestRegressor",
+    "toy_test_mae": 0.12399999999999986,
+    "scope": "The labels are artificial toy values for API practice only."
+  },
+  "day6_comparison_snapshot": {
+    "tdc_dataset": "Caco2_Wang",
+    "tdc_test_mae": 0.3701,
+    "deepchem_dataset": "five in-memory toy molecules",
+    "deepchem_toy_test_mae": 0.12399999999999986,
+    "main_takeaway": "The TDC workflow is more explicit and benchmark-oriented; the DeepChem workflow is more object-oriented and abstraction-heavy. Both are useful, but they teach different engineering habits."
+  },
+  "artifact_status": [
+    {
+      "path": "environment.yml",
+      "exists": true,
+      "size_bytes": 223
+    },
+    {
+      "path": "lessons/day01_environment_orientation.md",
+      "exists": true,
+      "size_bytes": 4590
+    },
+    {
+      "path": "lessons/day02_basic_tutorial.md",
+      "exists": true,
+      "size_bytes": 3427
+    },
+    {
+      "path": "lessons/day03_dataset_inspection.md",
+      "exists": true,
+      "size_bytes": 2832
+    },
+    {
+      "path": "lessons/day04_featurizers.md",
+      "exists": true,
+      "size_bytes": 3654
+    },
+    {
+      "path": "lessons/day05_first_model.md",
+      "exists": true,
+      "size_bytes": 2778
+    },
+    {
+      "path": "lessons/day06_tdc_deepchem_comparison.md",
+      "exists": true,
+      "size_bytes": 3430
+    },
+    {
+      "path": "lessons/day07_week1_summary.md",
+      "exists": true,
+      "size_bytes": 2676
+    },
+    {
+      "path": "reports/day01_learning_log.md",
+      "exists": true,
+      "size_bytes": 3184
+    },
+    {
+      "path": "reports/day02_learning_log.md",
+      "exists": true,
+      "size_bytes": 2693
+    },
+    {
+      "path": "reports/day03_learning_log.md",
+      "exists": true,
+      "size_bytes": 2175
+    },
+    {
+      "path": "reports/day04_learning_log.md",
+      "exists": true,
+      "size_bytes": 2506
+    },
+    {
+      "path": "reports/day05_learning_log.md",
+      "exists": true,
+      "size_bytes": 1977
+    },
+    {
+      "path": "reports/day06_learning_log.md",
+      "exists": true,
+      "size_bytes": 2184
+    },
+    {
+      "path": "reports/day06_tdc_deepchem_comparison.md",
+      "exists": true,
+      "size_bytes": 3138
+    },
+    {
+      "path": "reports/day07_learning_log.md",
+      "exists": true,
+      "size_bytes": 1424
+    },
+    {
+      "path": "reports/day07_week1_summary.md",
+      "exists": true,
+      "size_bytes": 2126
+    }
+  ],
+  "week1_takeaways": [
+    "DeepChem workflows center on Dataset, featurizer, splitter, model, and Metric objects.",
+    "Dataset inspection means checking X, y, w, ids, shapes, dtypes, and output object types.",
+    "Fixed-length features are easier for classical models; graph features preserve richer molecular structure.",
+    "DeepChem is currently an API-learning scaffold, while the TDC project is the portfolio benchmark artifact.",
+    "Toy metrics are useful for sanity checks but not for scientific or ADMET claims."
+  ],
+  "recommended_next_direction": {
+    "decision": "move_to_official_deepchem_or_moleculenet_dataset",
+    "reason": "Week 1 has served its purpose; continuing with toy molecules will now give diminishing returns.",
+    "next_week_goal": "Run one official DeepChem tutorial or small MoleculeNet-style dataset and inspect tasks, transformers, splits, and metrics."
+  }
+}

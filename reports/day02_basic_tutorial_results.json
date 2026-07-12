@@ -1,0 +1,77 @@
+{
+  "deepchem_version": "2.8.0",
+  "task_type": "toy regression",
+  "note": "The labels are artificial toy values for API practice only.",
+  "workflow_objects": {
+    "dataset": "dc.data.NumpyDataset",
+    "featurizer": "dc.feat.CircularFingerprint(size=128)",
+    "splitter": "dc.splits.RandomSplitter(frac_train=0.8, seed=7)",
+    "model": "dc.models.SklearnModel(RandomForestRegressor)",
+    "metric": "dc.metrics.Metric(mean_absolute_error)"
+  },
+  "full_dataset": {
+    "n_samples": 5,
+    "X_shape": [
+      5,
+      128
+    ],
+    "y_shape": [
+      5
+    ],
+    "w_shape": [
+      5
+    ],
+    "ids": [
+      "CCO",
+      "CCCO",
+      "c1ccccc1",
+      "CC(=O)O",
+      "CCN"
+    ]
+  },
+  "train_dataset": {
+    "n_samples": 4,
+    "X_shape": [
+      4,
+      128
+    ],
+    "y_shape": [
+      4
+    ],
+    "w_shape": [
+      4
+    ],
+    "ids": [
+      "CCO",
+      "CC(=O)O",
+      "c1ccccc1",
+      "CCCO"
+    ]
+  },
+  "test_dataset": {
+    "n_samples": 1,
+    "X_shape": [
+      1,
+      128
+    ],
+    "y_shape": [
+      1
+    ],
+    "w_shape": [
+      1
+    ],
+    "ids": [
+      "CCN"
+    ]
+  },
+  "train_mean_absolute_error": 0.09949999999999998,
+  "test_mean_absolute_error": 0.12399999999999986,
+  "test_predictions": [
+    {
+      "smiles": "CCN",
+      "name": "ethylamine",
+      "true_toy_property": 0.15,
+      "predicted_toy_property": 0.27399999999999985
+    }
+  ]
+}

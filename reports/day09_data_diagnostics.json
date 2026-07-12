@@ -1,0 +1,76 @@
+{
+  "date": "2026-07-12",
+  "source_report": "DeepChem/reports/day08_official_dataset_results.json",
+  "dataset_identity": {
+    "loader": "dc.molnet.load_delaney",
+    "common_name": "Delaney / ESOL",
+    "task_type": "regression",
+    "tasks": [
+      "measured log solubility in mols per litre"
+    ],
+    "featurizer": "ECFP",
+    "splitter": "scaffold",
+    "transformers": [
+      "NormalizationTransformer"
+    ]
+  },
+  "checklist": {
+    "task_defined": true,
+    "three_splits_present": true,
+    "split_alignment": {
+      "train": {
+        "n_samples": 902,
+        "observed_counts": {
+          "X_rows": 902,
+          "y_rows": 902,
+          "w_rows": 902,
+          "ids_rows": 902
+        },
+        "aligned": true
+      },
+      "valid": {
+        "n_samples": 113,
+        "observed_counts": {
+          "X_rows": 113,
+          "y_rows": 113,
+          "w_rows": 113,
+          "ids_rows": 113
+        },
+        "aligned": true
+      },
+      "test": {
+        "n_samples": 113,
+        "observed_counts": {
+          "X_rows": 113,
+          "y_rows": 113,
+          "w_rows": 113,
+          "ids_rows": 113
+        },
+        "aligned": true
+      }
+    },
+    "same_feature_dimension": true,
+    "feature_dimensions": {
+      "train": 1024,
+      "valid": 1024,
+      "test": 1024
+    },
+    "normalization_transformer_present": true,
+    "original_label_scale_recorded": true,
+    "primary_model_beats_baseline": true
+  },
+  "metric_snapshot": {
+    "baseline_test_mae": 1.775907972450601,
+    "primary_train_mae": 0.32623211604907787,
+    "primary_valid_mae": 1.393965940131648,
+    "primary_test_mae": 1.3332899143712726,
+    "primary_minus_baseline_test_mae": -0.4426180580793284,
+    "valid_train_gap": 1.0677338240825702,
+    "test_train_gap": 1.0070577983221947
+  },
+  "interpretation": {
+    "data_flow_status": "The Day 8 data flow is internally consistent: task, split shapes, feature dimensions, transformers, and original label scale are recorded.",
+    "model_status": "The Random Forest improves over the mean baseline on test MAE, but the train/test gap suggests this is still only a learning baseline.",
+    "learning_point": "Before interpreting a model score, inspect task identity, split sizes, X/y/w/ids alignment, transformer effects, and metric scale."
+  }
+}

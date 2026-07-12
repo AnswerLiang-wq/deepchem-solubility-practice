@@ -1,0 +1,270 @@
+{
+  "date": "2026-07-12",
+  "dataset": {
+    "loader": "dc.molnet.load_delaney",
+    "common_name": "Delaney / ESOL",
+    "splitter": "scaffold",
+    "transformers": [
+      "NormalizationTransformer"
+    ],
+    "model": "RandomForestRegressor(n_estimators=100, random_state=7)"
+  },
+  "results": {
+    "ECFP": {
+      "featurizer_name": "ECFP",
+      "featurizer_argument_type": "string_shortcut",
+      "tasks": [
+        "measured log solubility in mols per litre"
+      ],
+      "transformers": [
+        "NormalizationTransformer"
+      ],
+      "splits": {
+        "train": {
+          "n_samples": 902,
+          "X_shape": [
+            902,
+            1024
+          ],
+          "y_shape": [
+            902,
+            1
+          ],
+          "w_shape": [
+            902,
+            1
+          ],
+          "ids_shape": [
+            902
+          ],
+          "X_dtype": "float64",
+          "nan_count_before_cleaning": 0,
+          "positive_inf_count_before_cleaning": 0,
+          "negative_inf_count_before_cleaning": 0,
+          "ids_preview": [
+            "CC(C)=CCCC(C)=CC(=O)",
+            "CCCC=C",
+            "CCCCCCCCCCCCCC",
+            "CC(C)Cl",
+            "CCC(C)CO"
+          ]
+        },
+        "valid": {
+          "n_samples": 113,
+          "X_shape": [
+            113,
+            1024
+          ],
+          "y_shape": [
+            113,
+            1
+          ],
+          "w_shape": [
+            113,
+            1
+          ],
+          "ids_shape": [
+            113
+          ],
+          "X_dtype": "float64",
+          "nan_count_before_cleaning": 0,
+          "positive_inf_count_before_cleaning": 0,
+          "negative_inf_count_before_cleaning": 0,
+          "ids_preview": [
+            "Nc1ncnc2nc[nH]c12 ",
+            "Nc1nc(O)nc2nc[nH]c12 ",
+            "Fc1cccc(F)c1C(=O)NC(=O)Nc2cc(Cl)c(F)c(Cl)c2F ",
+            "Fc1cccc(F)c1C(=O)NC(=O)Nc2ccc(Cl)cc2",
+            "CC(=O)OC3(CCC4C2C=C(C)C1=CC(=O)CCC1(C)C2CCC34C)C(C)=O "
+          ]
+        },
+        "test": {
+          "n_samples": 113,
+          "X_shape": [
+            113,
+            1024
+          ],
+          "y_shape": [
+            113,
+            1
+          ],
+          "w_shape": [
+            113,
+            1
+          ],
+          "ids_shape": [
+            113
+          ],
+          "X_dtype": "float64",
+          "nan_count_before_cleaning": 0,
+          "positive_inf_count_before_cleaning": 0,
+          "negative_inf_count_before_cleaning": 0,
+          "ids_preview": [
+            "c1cc2ccc3cccc4ccc(c1)c2c34",
+            "Cc1cc(=O)[nH]c(=S)[nH]1",
+            "Oc1ccc(cc1)C2(OC(=O)c3ccccc23)c4ccc(O)cc4 ",
+            "c1ccc2c(c1)cc3ccc4cccc5ccc2c3c45",
+            "C1=Cc2cccc3cccc1c23"
+          ]
+        }
+      },
+      "baseline": {
+        "estimator": "DummyRegressor",
+        "train_mae": 1.6416120471384112,
+        "valid_mae": 1.6358304063732512,
+        "test_mae": 1.775907972450601
+      },
+      "random_forest": {
+        "estimator": "RandomForestRegressor",
+        "train_mae": 0.32623211604907787,
+        "valid_mae": 1.393965940131648,
+        "test_mae": 1.3332899143712726
+      },
+      "test_mae_improvement_over_baseline": 0.4426180580793284,
+      "relative_test_mae_improvement_over_baseline": 0.24923479422672637,
+      "valid_train_gap": 1.0677338240825702,
+      "test_train_gap": 1.0070577983221947,
+      "test_ids_preview": [
+        "c1cc2ccc3cccc4ccc(c1)c2c34",
+        "Cc1cc(=O)[nH]c(=S)[nH]1",
+        "Oc1ccc(cc1)C2(OC(=O)c3ccccc23)c4ccc(O)cc4 ",
+        "c1ccc2c(c1)cc3ccc4cccc5ccc2c3c45",
+        "C1=Cc2cccc3cccc1c23"
+      ]
+    },
+    "RDKitDescriptors": {
+      "featurizer_name": "RDKitDescriptors",
+      "featurizer_argument_type": "featurizer_object",
+      "tasks": [
+        "measured log solubility in mols per litre"
+      ],
+      "transformers": [
+        "NormalizationTransformer"
+      ],
+      "splits": {
+        "train": {
+          "n_samples": 902,
+          "X_shape": [
+            902,
+            217
+          ],
+          "y_shape": [
+            902,
+            1
+          ],
+          "w_shape": [
+            902,
+            1
+          ],
+          "ids_shape": [
+            902
+          ],
+          "X_dtype": "float64",
+          "nan_count_before_cleaning": 0,
+          "positive_inf_count_before_cleaning": 0,
+          "negative_inf_count_before_cleaning": 0,
+          "ids_preview": [
+            "CC(C)=CCCC(C)=CC(=O)",
+            "CCCC=C",
+            "CCCCCCCCCCCCCC",
+            "CC(C)Cl",
+            "CCC(C)CO"
+          ]
+        },
+        "valid": {
+          "n_samples": 113,
+          "X_shape": [
+            113,
+            217
+          ],
+          "y_shape": [
+            113,
+            1
+          ],
+          "w_shape": [
+            113,
+            1
+          ],
+          "ids_shape": [
+            113
+          ],
+          "X_dtype": "float64",
+          "nan_count_before_cleaning": 0,
+          "positive_inf_count_before_cleaning": 0,
+          "negative_inf_count_before_cleaning": 0,
+          "ids_preview": [
+            "Nc1ncnc2nc[nH]c12 ",
+            "Nc1nc(O)nc2nc[nH]c12 ",
+            "Fc1cccc(F)c1C(=O)NC(=O)Nc2cc(Cl)c(F)c(Cl)c2F ",
+            "Fc1cccc(F)c1C(=O)NC(=O)Nc2ccc(Cl)cc2",
+            "CC(=O)OC3(CCC4C2C=C(C)C1=CC(=O)CCC1(C)C2CCC34C)C(C)=O "
+          ]
+        },
+        "test": {
+          "n_samples": 113,
+          "X_shape": [
+            113,
+            217
+          ],
+          "y_shape": [
+            113,
+            1
+          ],
+          "w_shape": [
+            113,
+            1
+          ],
+          "ids_shape": [
+            113
+          ],
+          "X_dtype": "float64",
+          "nan_count_before_cleaning": 0,
+          "positive_inf_count_before_cleaning": 0,
+          "negative_inf_count_before_cleaning": 0,
+          "ids_preview": [
+            "c1cc2ccc3cccc4ccc(c1)c2c34",
+            "Cc1cc(=O)[nH]c(=S)[nH]1",
+            "Oc1ccc(cc1)C2(OC(=O)c3ccccc23)c4ccc(O)cc4 ",
+            "c1ccc2c(c1)cc3ccc4cccc5ccc2c3c45",
+            "C1=Cc2cccc3cccc1c23"
+          ]
+        }
+      },
+      "baseline": {
+        "estimator": "DummyRegressor",
+        "train_mae": 1.6416120471384112,
+        "valid_mae": 1.6358304063732512,
+        "test_mae": 1.775907972450601
+      },
+      "random_forest": {
+        "estimator": "RandomForestRegressor",
+        "train_mae": 0.1593873787702813,
+        "valid_mae": 0.6801796804326449,
+        "test_mae": 0.6787098043264504
+      },
+      "test_mae_improvement_over_baseline": 1.0971981681241507,
+      "relative_test_mae_improvement_over_baseline": 0.6178237752996351,
+      "valid_train_gap": 0.5207923016623636,
+      "test_train_gap": 0.5193224255561691,
+      "test_ids_preview": [
+        "c1cc2ccc3cccc4ccc(c1)c2c34",
+        "Cc1cc(=O)[nH]c(=S)[nH]1",
+        "Oc1ccc(cc1)C2(OC(=O)c3ccccc23)c4ccc(O)cc4 ",
+        "c1ccc2c(c1)cc3ccc4cccc5ccc2c3c45",
+        "C1=Cc2cccc3cccc1c23"
+      ]
+    }
+  },
+  "comparison": {
+    "best_test_mae_featurizer": "RDKitDescriptors",
+    "same_test_ids_preview": true,
+    "ecfp_test_mae": 1.3332899143712726,
+    "rdkit_descriptors_test_mae": 0.6787098043264504,
+    "test_mae_difference_rdkit_minus_ecfp": -0.6545801100448222
+  },
+  "interpretation": {
+    "main_takeaway": "Changing the molecular representation changes what information the same model can use.",
+    "api_takeaway": "ECFP can be passed as a MoleculeNet string shortcut, while RDKitDescriptors must be passed as a featurizer object in this DeepChem version.",
+    "claim_boundary": "This comparison is a learning exercise on one split and one model, not evidence that one featurizer is universally better."
+  }
+}

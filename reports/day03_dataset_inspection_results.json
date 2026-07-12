@@ -1,0 +1,185 @@
+{
+  "deepchem_version": "2.8.0",
+  "purpose": "Inspect DeepChem Dataset fields and compare them with a pandas table.",
+  "reference_table": {
+    "object_type": "pandas.core.frame.DataFrame",
+    "shape": [
+      5,
+      3
+    ],
+    "columns": [
+      "smiles",
+      "name",
+      "toy_property"
+    ],
+    "records": [
+      {
+        "smiles": "CCO",
+        "name": "ethanol",
+        "toy_property": 0.1
+      },
+      {
+        "smiles": "CCCO",
+        "name": "propanol",
+        "toy_property": 0.2
+      },
+      {
+        "smiles": "c1ccccc1",
+        "name": "benzene",
+        "toy_property": 0.8
+      },
+      {
+        "smiles": "CC(=O)O",
+        "name": "acetic acid",
+        "toy_property": 0.3
+      },
+      {
+        "smiles": "CCN",
+        "name": "ethylamine",
+        "toy_property": 0.15
+      }
+    ]
+  },
+  "deepchem_datasets": {
+    "full": {
+      "name": "full",
+      "object_type": "deepchem.data.datasets.NumpyDataset",
+      "n_samples": 5,
+      "X_shape": [
+        5,
+        128
+      ],
+      "X_dtype": "float64",
+      "X_nonzero_counts": [
+        6,
+        8,
+        3,
+        7,
+        6
+      ],
+      "y_shape": [
+        5
+      ],
+      "y_dtype": "float64",
+      "y_values": [
+        0.1,
+        0.2,
+        0.8,
+        0.3,
+        0.15
+      ],
+      "w_shape": [
+        5
+      ],
+      "w_dtype": "float32",
+      "w_values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ids_shape": [
+        5
+      ],
+      "ids_dtype": "object",
+      "ids": [
+        "CCO",
+        "CCCO",
+        "c1ccccc1",
+        "CC(=O)O",
+        "CCN"
+      ]
+    },
+    "train": {
+      "name": "train",
+      "object_type": "deepchem.data.datasets.NumpyDataset",
+      "n_samples": 4,
+      "X_shape": [
+        4,
+        128
+      ],
+      "X_dtype": "float64",
+      "X_nonzero_counts": [
+        6,
+        7,
+        3,
+        8
+      ],
+      "y_shape": [
+        4
+      ],
+      "y_dtype": "float64",
+      "y_values": [
+        0.1,
+        0.3,
+        0.8,
+        0.2
+      ],
+      "w_shape": [
+        4
+      ],
+      "w_dtype": "float32",
+      "w_values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ids_shape": [
+        4
+      ],
+      "ids_dtype": "object",
+      "ids": [
+        "CCO",
+        "CC(=O)O",
+        "c1ccccc1",
+        "CCCO"
+      ]
+    },
+    "test": {
+      "name": "test",
+      "object_type": "deepchem.data.datasets.NumpyDataset",
+      "n_samples": 1,
+      "X_shape": [
+        1,
+        128
+      ],
+      "X_dtype": "float64",
+      "X_nonzero_counts": [
+        6
+      ],
+      "y_shape": [
+        1
+      ],
+      "y_dtype": "float64",
+      "y_values": [
+        0.15
+      ],
+      "w_shape": [
+        1
+      ],
+      "w_dtype": "float32",
+      "w_values": [
+        1.0
+      ],
+      "ids_shape": [
+        1
+      ],
+      "ids_dtype": "object",
+      "ids": [
+        "CCN"
+      ]
+    }
+  },
+  "interpretation": {
+    "X": "Numeric molecular features produced by the featurizer.",
+    "y": "Regression labels for each molecule.",
+    "w": "Sample weights used by DeepChem during training/evaluation.",
+    "ids": "Sample identifiers; here they are the original SMILES strings."
+  },
+  "tdc_comparison": {
+    "tdc_style": "A pandas DataFrame keeps raw columns such as Drug and label.",
+    "deepchem_style": "A Dataset stores model-ready arrays X/y/w plus ids."
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "deepchem_version": "2.8.0",
+  "purpose": "Train one simple DeepChem-wrapped model and save metrics.",
+  "task_type": "toy regression",
+  "important_caveat": "The labels are artificial toy values for API practice only.",
+  "dataset": {
+    "featurizer": "dc.feat.CircularFingerprint(size=128)",
+    "full": {
+      "name": "full",
+      "n_samples": 5,
+      "X_shape": [
+        5,
+        128
+      ],
+      "y_shape": [
+        5
+      ],
+      "ids": [
+        "CCO",
+        "CCCO",
+        "c1ccccc1",
+        "CC(=O)O",
+        "CCN"
+      ],
+      "y_values": [
+        0.1,
+        0.2,
+        0.8,
+        0.3,
+        0.15
+      ]
+    },
+    "train": {
+      "name": "train",
+      "n_samples": 4,
+      "X_shape": [
+        4,
+        128
+      ],
+      "y_shape": [
+        4
+      ],
+      "ids": [
+        "CCO",
+        "CC(=O)O",
+        "c1ccccc1",
+        "CCCO"
+      ],
+      "y_values": [
+        0.1,
+        0.3,
+        0.8,
+        0.2
+      ]
+    },
+    "test": {
+      "name": "test",
+      "n_samples": 1,
+      "X_shape": [
+        1,
+        128
+      ],
+      "y_shape": [
+        1
+      ],
+      "ids": [
+        "CCN"
+      ],
+      "y_values": [
+        0.15
+      ]
+    }
+  },
+  "metric": "dc.metrics.Metric(dc.metrics.mean_absolute_error, mode='regression')",
+  "reference_baseline": {
+    "model_name": "mean_baseline_reference",
+    "estimator": "DummyRegressor",
+    "train_mean_absolute_error": 0.225,
+    "test_mean_absolute_error": 0.20000000000000004,
+    "test_predictions": [
+      {
+        "smiles": "CCN",
+        "name": "ethylamine",
+        "true_toy_property": 0.15,
+        "predicted_toy_property": 0.35000000000000003,
+        "absolute_error": 0.20000000000000004
+      }
+    ]
+  },
+  "primary_model": {
+    "model_name": "random_forest_circular_fingerprint",
+    "estimator": "RandomForestRegressor",
+    "train_mean_absolute_error": 0.09949999999999998,
+    "test_mean_absolute_error": 0.12399999999999986,
+    "test_predictions": [
+      {
+        "smiles": "CCN",
+        "name": "ethylamine",
+        "true_toy_property": 0.15,
+        "predicted_toy_property": 0.27399999999999985,
+        "absolute_error": 0.12399999999999986
+      }
+    ]
+  },
+  "interpretation": {
+    "baseline_role": "The mean baseline provides a simple reference point.",
+    "primary_model_role": "The random forest is the first simple model trained through DeepChem's SklearnModel wrapper.",
+    "result_scope": "This confirms the training/evaluation workflow, not real chemical performance."
+  }
+}

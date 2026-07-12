@@ -1,0 +1,636 @@
+{
+  "date": "2026-07-12",
+  "dataset": {
+    "loader": "dc.molnet.load_delaney",
+    "common_name": "Delaney / ESOL",
+    "task": "measured log solubility in mols per litre",
+    "splitter": "scaffold",
+    "transformers": [
+      "NormalizationTransformer"
+    ]
+  },
+  "model": {
+    "estimator": "RandomForestRegressor",
+    "n_estimators": 100,
+    "seeds": [
+      7,
+      21,
+      42,
+      99,
+      123
+    ],
+    "feature_count": 217
+  },
+  "per_seed": [
+    {
+      "seed": 7,
+      "train_mae": 0.1593873787702813,
+      "valid_mae": 0.6801796804326449,
+      "test_mae": 0.6787098043264501,
+      "top_features": [
+        {
+          "rank": 1,
+          "feature_index": 55,
+          "descriptor": "MolLogP",
+          "importance": 0.7874220591426231
+        },
+        {
+          "rank": 2,
+          "feature_index": 10,
+          "descriptor": "BertzCT",
+          "importance": 0.03796970940188314
+        },
+        {
+          "rank": 3,
+          "feature_index": 50,
+          "descriptor": "MaxPartialCharge",
+          "importance": 0.007696313630824723
+        },
+        {
+          "rank": 4,
+          "feature_index": 98,
+          "descriptor": "SMR_VSA10",
+          "importance": 0.007462556185758502
+        },
+        {
+          "rank": 5,
+          "feature_index": 56,
+          "descriptor": "MolMR",
+          "importance": 0.006896035926135747
+        },
+        {
+          "rank": 6,
+          "feature_index": 48,
+          "descriptor": "MaxAbsPartialCharge",
+          "importance": 0.0061116485078633745
+        },
+        {
+          "rank": 7,
+          "feature_index": 7,
+          "descriptor": "BCUT2D_MWHI",
+          "importance": 0.005022071537553823
+        },
+        {
+          "rank": 8,
+          "feature_index": 216,
+          "descriptor": "qed",
+          "importance": 0.004605304248309776
+        },
+        {
+          "rank": 9,
+          "feature_index": 8,
+          "descriptor": "BCUT2D_MWLOW",
+          "importance": 0.003922885592273807
+        },
+        {
+          "rank": 10,
+          "feature_index": 54,
+          "descriptor": "MinPartialCharge",
+          "importance": 0.003771123705510405
+        },
+        {
+          "rank": 11,
+          "feature_index": 3,
+          "descriptor": "BCUT2D_LOGPHI",
+          "importance": 0.0035457081501908145
+        },
+        {
+          "rank": 12,
+          "feature_index": 120,
+          "descriptor": "TPSA",
+          "importance": 0.0034688848631278775
+        },
+        {
+          "rank": 13,
+          "feature_index": 51,
+          "descriptor": "MinAbsEStateIndex",
+          "importance": 0.003466538206152127
+        },
+        {
+          "rank": 14,
+          "feature_index": 9,
+          "descriptor": "BalabanJ",
+          "importance": 0.0032354607410082763
+        },
+        {
+          "rank": 15,
+          "feature_index": 35,
+          "descriptor": "FpDensityMorgan1",
+          "importance": 0.0030073704124691397
+        }
+      ]
+    },
+    {
+      "seed": 21,
+      "train_mae": 0.16282455099778276,
+      "valid_mae": 0.696772256637168,
+      "test_mae": 0.6994091297935104,
+      "top_features": [
+        {
+          "rank": 1,
+          "feature_index": 55,
+          "descriptor": "MolLogP",
+          "importance": 0.7882683038044602
+        },
+        {
+          "rank": 2,
+          "feature_index": 10,
+          "descriptor": "BertzCT",
+          "importance": 0.038859304433077245
+        },
+        {
+          "rank": 3,
+          "feature_index": 50,
+          "descriptor": "MaxPartialCharge",
+          "importance": 0.008486779181908214
+        },
+        {
+          "rank": 4,
+          "feature_index": 48,
+          "descriptor": "MaxAbsPartialCharge",
+          "importance": 0.006760008564062217
+        },
+        {
+          "rank": 5,
+          "feature_index": 98,
+          "descriptor": "SMR_VSA10",
+          "importance": 0.00655705674468433
+        },
+        {
+          "rank": 6,
+          "feature_index": 56,
+          "descriptor": "MolMR",
+          "importance": 0.006070600600729251
+        },
+        {
+          "rank": 7,
+          "feature_index": 7,
+          "descriptor": "BCUT2D_MWHI",
+          "importance": 0.004881158255394635
+        },
+        {
+          "rank": 8,
+          "feature_index": 216,
+          "descriptor": "qed",
+          "importance": 0.004393555539141229
+        },
+        {
+          "rank": 9,
+          "feature_index": 120,
+          "descriptor": "TPSA",
+          "importance": 0.004352694459513856
+        },
+        {
+          "rank": 10,
+          "feature_index": 3,
+          "descriptor": "BCUT2D_LOGPHI",
+          "importance": 0.004135818819942734
+        },
+        {
+          "rank": 11,
+          "feature_index": 9,
+          "descriptor": "BalabanJ",
+          "importance": 0.003668188099488402
+        },
+        {
+          "rank": 12,
+          "feature_index": 54,
+          "descriptor": "MinPartialCharge",
+          "importance": 0.003578845467664427
+        },
+        {
+          "rank": 13,
+          "feature_index": 8,
+          "descriptor": "BCUT2D_MWLOW",
+          "importance": 0.0031612492681405233
+        },
+        {
+          "rank": 14,
+          "feature_index": 91,
+          "descriptor": "PEOE_VSA6",
+          "importance": 0.0029908092489810824
+        },
+        {
+          "rank": 15,
+          "feature_index": 35,
+          "descriptor": "FpDensityMorgan1",
+          "importance": 0.0029770793327804326
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "train_mae": 0.16331993791574295,
+      "valid_mae": 0.6896967610619469,
+      "test_mae": 0.7024998023598822,
+      "top_features": [
+        {
+          "rank": 1,
+          "feature_index": 55,
+          "descriptor": "MolLogP",
+          "importance": 0.7889607566261374
+        },
+        {
+          "rank": 2,
+          "feature_index": 10,
+          "descriptor": "BertzCT",
+          "importance": 0.036994851888964585
+        },
+        {
+          "rank": 3,
+          "feature_index": 98,
+          "descriptor": "SMR_VSA10",
+          "importance": 0.006765683677772141
+        },
+        {
+          "rank": 4,
+          "feature_index": 50,
+          "descriptor": "MaxPartialCharge",
+          "importance": 0.006685698614833522
+        },
+        {
+          "rank": 5,
+          "feature_index": 48,
+          "descriptor": "MaxAbsPartialCharge",
+          "importance": 0.006402407594132519
+        },
+        {
+          "rank": 6,
+          "feature_index": 56,
+          "descriptor": "MolMR",
+          "importance": 0.005973533067758497
+        },
+        {
+          "rank": 7,
+          "feature_index": 7,
+          "descriptor": "BCUT2D_MWHI",
+          "importance": 0.005381018579515479
+        },
+        {
+          "rank": 8,
+          "feature_index": 216,
+          "descriptor": "qed",
+          "importance": 0.004556396297729481
+        },
+        {
+          "rank": 9,
+          "feature_index": 54,
+          "descriptor": "MinPartialCharge",
+          "importance": 0.004035944382639062
+        },
+        {
+          "rank": 10,
+          "feature_index": 8,
+          "descriptor": "BCUT2D_MWLOW",
+          "importance": 0.0038208067504545153
+        },
+        {
+          "rank": 11,
+          "feature_index": 9,
+          "descriptor": "BalabanJ",
+          "importance": 0.00375032449233794
+        },
+        {
+          "rank": 12,
+          "feature_index": 3,
+          "descriptor": "BCUT2D_LOGPHI",
+          "importance": 0.003633201337061591
+        },
+        {
+          "rank": 13,
+          "feature_index": 12,
+          "descriptor": "Chi0n",
+          "importance": 0.003596955024171948
+        },
+        {
+          "rank": 14,
+          "feature_index": 91,
+          "descriptor": "PEOE_VSA6",
+          "importance": 0.0035441807934627027
+        },
+        {
+          "rank": 15,
+          "feature_index": 57,
+          "descriptor": "MolWt",
+          "importance": 0.0031621033634338805
+        }
+      ]
+    },
+    {
+      "seed": 99,
+      "train_mae": 0.16077298738253618,
+      "valid_mae": 0.7013143067846608,
+      "test_mae": 0.6800557408343869,
+      "top_features": [
+        {
+          "rank": 1,
+          "feature_index": 55,
+          "descriptor": "MolLogP",
+          "importance": 0.7887487791226558
+        },
+        {
+          "rank": 2,
+          "feature_index": 10,
+          "descriptor": "BertzCT",
+          "importance": 0.03837718749895007
+        },
+        {
+          "rank": 3,
+          "feature_index": 50,
+          "descriptor": "MaxPartialCharge",
+          "importance": 0.00847863271587352
+        },
+        {
+          "rank": 4,
+          "feature_index": 56,
+          "descriptor": "MolMR",
+          "importance": 0.006915277121029344
+        },
+        {
+          "rank": 5,
+          "feature_index": 48,
+          "descriptor": "MaxAbsPartialCharge",
+          "importance": 0.006577903678738445
+        },
+        {
+          "rank": 6,
+          "feature_index": 98,
+          "descriptor": "SMR_VSA10",
+          "importance": 0.006080065982166281
+        },
+        {
+          "rank": 7,
+          "feature_index": 216,
+          "descriptor": "qed",
+          "importance": 0.005026588849616913
+        },
+        {
+          "rank": 8,
+          "feature_index": 120,
+          "descriptor": "TPSA",
+          "importance": 0.004474919212544318
+        },
+        {
+          "rank": 9,
+          "feature_index": 7,
+          "descriptor": "BCUT2D_MWHI",
+          "importance": 0.003638637927136191
+        },
+        {
+          "rank": 10,
+          "feature_index": 35,
+          "descriptor": "FpDensityMorgan1",
+          "importance": 0.0035491838602320657
+        },
+        {
+          "rank": 11,
+          "feature_index": 9,
+          "descriptor": "BalabanJ",
+          "importance": 0.0034650237761300507
+        },
+        {
+          "rank": 12,
+          "feature_index": 3,
+          "descriptor": "BCUT2D_LOGPHI",
+          "importance": 0.0032967894561372504
+        },
+        {
+          "rank": 13,
+          "feature_index": 91,
+          "descriptor": "PEOE_VSA6",
+          "importance": 0.003228952584826505
+        },
+        {
+          "rank": 14,
+          "feature_index": 8,
+          "descriptor": "BCUT2D_MWLOW",
+          "importance": 0.0031071198924659447
+        },
+        {
+          "rank": 15,
+          "feature_index": 17,
+          "descriptor": "Chi2n",
+          "importance": 0.0030789910361151422
+        }
+      ]
+    },
+    {
+      "seed": 123,
+      "train_mae": 0.15970547904128393,
+      "valid_mae": 0.6874921887905603,
+      "test_mae": 0.6817409882005898,
+      "top_features": [
+        {
+          "rank": 1,
+          "feature_index": 55,
+          "descriptor": "MolLogP",
+          "importance": 0.7898888532957763
+        },
+        {
+          "rank": 2,
+          "feature_index": 10,
+          "descriptor": "BertzCT",
+          "importance": 0.03710816009459688
+        },
+        {
+          "rank": 3,
+          "feature_index": 56,
+          "descriptor": "MolMR",
+          "importance": 0.008138369868063993
+        },
+        {
+          "rank": 4,
+          "feature_index": 50,
+          "descriptor": "MaxPartialCharge",
+          "importance": 0.0077813516149839385
+        },
+        {
+          "rank": 5,
+          "feature_index": 98,
+          "descriptor": "SMR_VSA10",
+          "importance": 0.007034631289735009
+        },
+        {
+          "rank": 6,
+          "feature_index": 48,
+          "descriptor": "MaxAbsPartialCharge",
+          "importance": 0.005738780254342284
+        },
+        {
+          "rank": 7,
+          "feature_index": 7,
+          "descriptor": "BCUT2D_MWHI",
+          "importance": 0.005347357414689021
+        },
+        {
+          "rank": 8,
+          "feature_index": 216,
+          "descriptor": "qed",
+          "importance": 0.00493670360455691
+        },
+        {
+          "rank": 9,
+          "feature_index": 8,
+          "descriptor": "BCUT2D_MWLOW",
+          "importance": 0.004067420982969085
+        },
+        {
+          "rank": 10,
+          "feature_index": 120,
+          "descriptor": "TPSA",
+          "importance": 0.003930253076102906
+        },
+        {
+          "rank": 11,
+          "feature_index": 9,
+          "descriptor": "BalabanJ",
+          "importance": 0.0038359624717484017
+        },
+        {
+          "rank": 12,
+          "feature_index": 46,
+          "descriptor": "LabuteASA",
+          "importance": 0.0037496725329738702
+        },
+        {
+          "rank": 13,
+          "feature_index": 54,
+          "descriptor": "MinPartialCharge",
+          "importance": 0.0033327645148995434
+        },
+        {
+          "rank": 14,
+          "feature_index": 35,
+          "descriptor": "FpDensityMorgan1",
+          "importance": 0.003257871558297796
+        },
+        {
+          "rank": 15,
+          "feature_index": 51,
+          "descriptor": "MinAbsEStateIndex",
+          "importance": 0.003089422238457243
+        }
+      ]
+    }
+  ],
+  "aggregate": {
+    "test_mae_mean": 0.688483093102964,
+    "test_mae_std": 0.01027462733570989,
+    "test_mae_min": 0.6787098043264501,
+    "test_mae_max": 0.7024998023598822,
+    "valid_mae_mean": 0.6910910387413962,
+    "valid_mae_std": 0.007358599290920407,
+    "top_descriptor_consistency": 1.0
+  },
+  "top_features_by_mean_importance": [
+    {
+      "rank": 1,
+      "feature_index": 55,
+      "descriptor": "MolLogP",
+      "mean_importance": 0.7886577503983305,
+      "std_importance": 0.0008117037483898199
+    },
+    {
+      "rank": 2,
+      "feature_index": 10,
+      "descriptor": "BertzCT",
+      "mean_importance": 0.037861842663494384,
+      "std_importance": 0.0007199799903109211
+    },
+    {
+      "rank": 3,
+      "feature_index": 50,
+      "descriptor": "MaxPartialCharge",
+      "mean_importance": 0.007825755151684783,
+      "std_importance": 0.0006605539449530591
+    },
+    {
+      "rank": 4,
+      "feature_index": 56,
+      "descriptor": "MolMR",
+      "mean_importance": 0.006798763316743367,
+      "std_importance": 0.00077830701452589
+    },
+    {
+      "rank": 5,
+      "feature_index": 98,
+      "descriptor": "SMR_VSA10",
+      "mean_importance": 0.006779998776023252,
+      "std_importance": 0.0004627172618166628
+    },
+    {
+      "rank": 6,
+      "feature_index": 48,
+      "descriptor": "MaxAbsPartialCharge",
+      "mean_importance": 0.006318149719827767,
+      "std_importance": 0.00036003401918708363
+    },
+    {
+      "rank": 7,
+      "feature_index": 7,
+      "descriptor": "BCUT2D_MWHI",
+      "mean_importance": 0.00485404874285783,
+      "std_importance": 0.0006367480962879146
+    },
+    {
+      "rank": 8,
+      "feature_index": 216,
+      "descriptor": "qed",
+      "mean_importance": 0.004703709707870862,
+      "std_importance": 0.00023921437236374264
+    },
+    {
+      "rank": 9,
+      "feature_index": 120,
+      "descriptor": "TPSA",
+      "mean_importance": 0.003848655831480304,
+      "std_importance": 0.0005458172483632357
+    },
+    {
+      "rank": 10,
+      "feature_index": 8,
+      "descriptor": "BCUT2D_MWLOW",
+      "mean_importance": 0.0036158964972607755,
+      "std_importance": 0.00040141315724531875
+    },
+    {
+      "rank": 11,
+      "feature_index": 9,
+      "descriptor": "BalabanJ",
+      "mean_importance": 0.003590991916142614,
+      "std_importance": 0.0002161606266019009
+    },
+    {
+      "rank": 12,
+      "feature_index": 54,
+      "descriptor": "MinPartialCharge",
+      "mean_importance": 0.003551707518842047,
+      "std_importance": 0.0003444676126467204
+    },
+    {
+      "rank": 13,
+      "feature_index": 3,
+      "descriptor": "BCUT2D_LOGPHI",
+      "mean_importance": 0.003488925150267677,
+      "std_importance": 0.00042650290088056106
+    },
+    {
+      "rank": 14,
+      "feature_index": 35,
+      "descriptor": "FpDensityMorgan1",
+      "mean_importance": 0.0031477555430173857,
+      "std_importance": 0.00022904236039121217
+    },
+    {
+      "rank": 15,
+      "feature_index": 51,
+      "descriptor": "MinAbsEStateIndex",
+      "mean_importance": 0.003091695370743116,
+      "std_importance": 0.00019594603910362486
+    }
+  ],
+  "interpretation": {
+    "main_takeaway": "Repeated seeds show how much model scores and descriptor rankings move under Random Forest randomness.",
+    "caution": "Small seed-to-seed changes are expected. Stable interpretation requires repeated runs and should still be treated as model-specific evidence, not causality."
+  }
+}

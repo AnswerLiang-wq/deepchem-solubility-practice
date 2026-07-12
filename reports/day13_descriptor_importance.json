@@ -1,0 +1,123 @@
+{
+  "date": "2026-07-12",
+  "dataset": {
+    "loader": "dc.molnet.load_delaney",
+    "common_name": "Delaney / ESOL",
+    "task": "measured log solubility in mols per litre",
+    "splitter": "scaffold",
+    "transformers": [
+      "NormalizationTransformer"
+    ]
+  },
+  "feature_count": 217,
+  "feature_name_source": "RDKitDescriptors.reqd_properties.keys()",
+  "baseline": {
+    "estimator": "DummyRegressor",
+    "train_mae": 1.6416120471384112,
+    "valid_mae": 1.6358304063732512,
+    "test_mae": 1.775907972450601
+  },
+  "random_forest": {
+    "estimator": "RandomForestRegressor",
+    "train_mae": 0.1593873787702813,
+    "valid_mae": 0.6801796804326449,
+    "test_mae": 0.6787098043264503
+  },
+  "top_features": [
+    {
+      "rank": 1,
+      "feature_index": 55,
+      "descriptor": "MolLogP",
+      "importance": 0.7874220591426231
+    },
+    {
+      "rank": 2,
+      "feature_index": 10,
+      "descriptor": "BertzCT",
+      "importance": 0.03796970940188314
+    },
+    {
+      "rank": 3,
+      "feature_index": 50,
+      "descriptor": "MaxPartialCharge",
+      "importance": 0.007696313630824723
+    },
+    {
+      "rank": 4,
+      "feature_index": 98,
+      "descriptor": "SMR_VSA10",
+      "importance": 0.007462556185758502
+    },
+    {
+      "rank": 5,
+      "feature_index": 56,
+      "descriptor": "MolMR",
+      "importance": 0.006896035926135747
+    },
+    {
+      "rank": 6,
+      "feature_index": 48,
+      "descriptor": "MaxAbsPartialCharge",
+      "importance": 0.0061116485078633745
+    },
+    {
+      "rank": 7,
+      "feature_index": 7,
+      "descriptor": "BCUT2D_MWHI",
+      "importance": 0.005022071537553823
+    },
+    {
+      "rank": 8,
+      "feature_index": 216,
+      "descriptor": "qed",
+      "importance": 0.004605304248309776
+    },
+    {
+      "rank": 9,
+      "feature_index": 8,
+      "descriptor": "BCUT2D_MWLOW",
+      "importance": 0.003922885592273807
+    },
+    {
+      "rank": 10,
+      "feature_index": 54,
+      "descriptor": "MinPartialCharge",
+      "importance": 0.003771123705510405
+    },
+    {
+      "rank": 11,
+      "feature_index": 3,
+      "descriptor": "BCUT2D_LOGPHI",
+      "importance": 0.0035457081501908145
+    },
+    {
+      "rank": 12,
+      "feature_index": 120,
+      "descriptor": "TPSA",
+      "importance": 0.0034688848631278775
+    },
+    {
+      "rank": 13,
+      "feature_index": 51,
+      "descriptor": "MinAbsEStateIndex",
+      "importance": 0.003466538206152127
+    },
+    {
+      "rank": 14,
+      "feature_index": 9,
+      "descriptor": "BalabanJ",
+      "importance": 0.0032354607410082763
+    },
+    {
+      "rank": 15,
+      "feature_index": 35,
+      "descriptor": "FpDensityMorgan1",
+      "importance": 0.0030073704124691397
+    }
+  ],
+  "importance_sum": 0.9999999999999999,
+  "interpretation": {
+    "main_takeaway": "The model relies most on a small set of descriptor columns in this fitted forest, which helps connect model inputs to chemical properties.",
+    "caution": "Random Forest impurity importance is a model-specific association, not proof that a descriptor causes solubility. Correlated descriptors can share or distort importance."
+  }
+}

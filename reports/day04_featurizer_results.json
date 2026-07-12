@@ -1,0 +1,308 @@
+{
+  "deepchem_version": "2.8.0",
+  "purpose": "Compare fixed-length and graph-style molecular featurizers.",
+  "input_smiles": [
+    "CCO",
+    "CCCO",
+    "c1ccccc1",
+    "CC(=O)O",
+    "CCN"
+  ],
+  "featurizers": {
+    "circular_fingerprint": {
+      "name": "dc.feat.CircularFingerprint(size=128)",
+      "shape": [
+        5,
+        128
+      ],
+      "dtype": "float64",
+      "per_molecule": [
+        {
+          "smiles": "CCO",
+          "name": "ethanol",
+          "nonzero_count": 6,
+          "feature_sum": 6.0
+        },
+        {
+          "smiles": "CCCO",
+          "name": "propanol",
+          "nonzero_count": 8,
+          "feature_sum": 8.0
+        },
+        {
+          "smiles": "c1ccccc1",
+          "name": "benzene",
+          "nonzero_count": 3,
+          "feature_sum": 3.0
+        },
+        {
+          "smiles": "CC(=O)O",
+          "name": "acetic acid",
+          "nonzero_count": 7,
+          "feature_sum": 7.0
+        },
+        {
+          "smiles": "CCN",
+          "name": "ethylamine",
+          "nonzero_count": 6,
+          "feature_sum": 6.0
+        }
+      ]
+    },
+    "maccs_keys": {
+      "name": "dc.feat.MACCSKeysFingerprint()",
+      "shape": [
+        5,
+        167
+      ],
+      "dtype": "int64",
+      "per_molecule": [
+        {
+          "smiles": "CCO",
+          "name": "ethanol",
+          "nonzero_count": 9,
+          "feature_sum": 9.0
+        },
+        {
+          "smiles": "CCCO",
+          "name": "propanol",
+          "nonzero_count": 14,
+          "feature_sum": 14.0
+        },
+        {
+          "smiles": "c1ccccc1",
+          "name": "benzene",
+          "nonzero_count": 3,
+          "feature_sum": 3.0
+        },
+        {
+          "smiles": "CC(=O)O",
+          "name": "acetic acid",
+          "nonzero_count": 7,
+          "feature_sum": 7.0
+        },
+        {
+          "smiles": "CCN",
+          "name": "ethylamine",
+          "nonzero_count": 10,
+          "feature_sum": 10.0
+        }
+      ]
+    },
+    "rdkit_descriptors": {
+      "name": "dc.feat.RDKitDescriptors()",
+      "shape": [
+        5,
+        217
+      ],
+      "dtype": "float64",
+      "per_molecule": [
+        {
+          "smiles": "CCO",
+          "name": "ethanol",
+          "nonzero_count": 68,
+          "feature_sum": 385.15802191307614
+        },
+        {
+          "smiles": "CCCO",
+          "name": "propanol",
+          "nonzero_count": 74,
+          "feature_sum": 485.5733643556737
+        },
+        {
+          "smiles": "c1ccccc1",
+          "name": "benzene",
+          "nonzero_count": 59,
+          "feature_sum": 646.969156408588
+        },
+        {
+          "smiles": "CC(=O)O",
+          "name": "acetic acid",
+          "nonzero_count": 74,
+          "feature_sum": 511.97449785994786
+        },
+        {
+          "smiles": "CCN",
+          "name": "ethylamine",
+          "nonzero_count": 68,
+          "feature_sum": 384.5616173201447
+        }
+      ]
+    },
+    "mol_graph_conv": {
+      "name": "dc.feat.MolGraphConvFeaturizer(use_edges=True)",
+      "array_shape": [
+        5
+      ],
+      "array_dtype": "object",
+      "per_molecule": [
+        {
+          "smiles": "CCO",
+          "name": "ethanol",
+          "graph_type": "deepchem.feat.graph_data.GraphData",
+          "num_nodes": 3,
+          "num_edges": 4,
+          "node_features_shape": [
+            3,
+            30
+          ],
+          "edge_index_shape": [
+            2,
+            4
+          ],
+          "edge_features_shape": [
+            4,
+            11
+          ],
+          "num_node_features": 30,
+          "num_edge_features": 11
+        },
+        {
+          "smiles": "CCCO",
+          "name": "propanol",
+          "graph_type": "deepchem.feat.graph_data.GraphData",
+          "num_nodes": 4,
+          "num_edges": 6,
+          "node_features_shape": [
+            4,
+            30
+          ],
+          "edge_index_shape": [
+            2,
+            6
+          ],
+          "edge_features_shape": [
+            6,
+            11
+          ],
+          "num_node_features": 30,
+          "num_edge_features": 11
+        },
+        {
+          "smiles": "c1ccccc1",
+          "name": "benzene",
+          "graph_type": "deepchem.feat.graph_data.GraphData",
+          "num_nodes": 6,
+          "num_edges": 12,
+          "node_features_shape": [
+            6,
+            30
+          ],
+          "edge_index_shape": [
+            2,
+            12
+          ],
+          "edge_features_shape": [
+            12,
+            11
+          ],
+          "num_node_features": 30,
+          "num_edge_features": 11
+        },
+        {
+          "smiles": "CC(=O)O",
+          "name": "acetic acid",
+          "graph_type": "deepchem.feat.graph_data.GraphData",
+          "num_nodes": 4,
+          "num_edges": 6,
+          "node_features_shape": [
+            4,
+            30
+          ],
+          "edge_index_shape": [
+            2,
+            6
+          ],
+          "edge_features_shape": [
+            6,
+            11
+          ],
+          "num_node_features": 30,
+          "num_edge_features": 11
+        },
+        {
+          "smiles": "CCN",
+          "name": "ethylamine",
+          "graph_type": "deepchem.feat.graph_data.GraphData",
+          "num_nodes": 3,
+          "num_edges": 4,
+          "node_features_shape": [
+            3,
+            30
+          ],
+          "edge_index_shape": [
+            2,
+            4
+          ],
+          "edge_features_shape": [
+            4,
+            11
+          ],
+          "num_node_features": 30,
+          "num_edge_features": 11
+        }
+      ]
+    }
+  },
+  "selected_rdkit_descriptors": [
+    {
+      "smiles": "CCO",
+      "name": "ethanol",
+      "MolWt": 46.069,
+      "MolLogP": -0.0014,
+      "TPSA": 20.23,
+      "NumHDonors": 1,
+      "NumHAcceptors": 1,
+      "NumRotatableBonds": 0
+    },
+    {
+      "smiles": "CCCO",
+      "name": "propanol",
+      "MolWt": 60.096,
+      "MolLogP": 0.3887,
+      "TPSA": 20.23,
+      "NumHDonors": 1,
+      "NumHAcceptors": 1,
+      "NumRotatableBonds": 1
+    },
+    {
+      "smiles": "c1ccccc1",
+      "name": "benzene",
+      "MolWt": 78.114,
+      "MolLogP": 1.6866,
+      "TPSA": 0.0,
+      "NumHDonors": 0,
+      "NumHAcceptors": 0,
+      "NumRotatableBonds": 0
+    },
+    {
+      "smiles": "CC(=O)O",
+      "name": "acetic acid",
+      "MolWt": 60.052,
+      "MolLogP": 0.0909,
+      "TPSA": 37.3,
+      "NumHDonors": 1,
+      "NumHAcceptors": 1,
+      "NumRotatableBonds": 0
+    },
+    {
+      "smiles": "CCN",
+      "name": "ethylamine",
+      "MolWt": 45.085,
+      "MolLogP": -0.035,
+      "TPSA": 26.02,
+      "NumHDonors": 1,
+      "NumHAcceptors": 1,
+      "NumRotatableBonds": 0
+    }
+  ],
+  "representation_comparison": {
+    "fingerprints": "Fixed-length sparse vectors; convenient for classical ML.",
+    "descriptors": "Fixed-length physicochemical summary values; easier to interpret.",
+    "graphs": "Variable-size atom and bond graphs; useful for graph neural models."
+  },
+  "tdc_comparison": {
+    "tdc_project": "The TDC project used a custom RDKit Morgan fingerprint helper.",
+    "deepchem_day4": "DeepChem exposes multiple featurizers with a shared featurize API."
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "date": "2026-07-07",
+  "purpose": "Compare the completed TDC workflow with DeepChem Week 1 progress.",
+  "tdc_reference": {
+    "project": "TDC Caco2_Wang ADME benchmark",
+    "dataset": "Caco2_Wang",
+    "task_type": "regression",
+    "split_rows": {
+      "train": 637,
+      "valid": 91,
+      "test": 182,
+      "total": 910
+    },
+    "input": "Drug SMILES column",
+    "label": "Y continuous Caco-2-related permeability value",
+    "feature_representation": "RDKit Morgan fingerprint, radius=2, n_bits=1024",
+    "model_api": "direct scikit-learn estimators",
+    "primary_model": "RandomForestRegressor",
+    "mean_baseline_test_mae": 0.6297,
+    "random_forest_test_mae": 0.3701,
+    "random_forest_test_rmse": 0.4876,
+    "random_forest_test_r2": 0.6257,
+    "result_scope": "reproducible first benchmark on one TDC task and split"
+  },
+  "deepchem_reference": {
+    "project": "DeepChem Week 1 toy workflow",
+    "dataset": "five in-memory toy molecules",
+    "task_type": "toy regression",
+    "split_rows": {
+      "train": 4,
+      "test": 1,
+      "total": 5
+    },
+    "input": "SMILES array stored as Dataset ids",
+    "label": "artificial toy regression value",
+    "feature_representation": "dc.feat.CircularFingerprint(size=128)",
+    "model_api": "DeepChem Dataset plus SklearnModel wrapper",
+    "primary_model": "RandomForestRegressor",
+    "mean_baseline_test_mae": 0.20000000000000004,
+    "random_forest_test_mae": 0.12399999999999986,
+    "result_scope": "The labels are artificial toy values for API practice only."
+  },
+  "side_by_side": [
+    {
+      "area": "Dataset source",
+      "tdc_workflow": "TDC loads an established Caco2_Wang ADME dataset.",
+      "deepchem_workflow": "DeepChem Week 1 uses five in-memory toy molecules.",
+      "learning_note": "TDC is closer to benchmark practice; DeepChem Week 1 is API practice."
+    },
+    {
+      "area": "Data object",
+      "tdc_workflow": "pandas DataFrames from get_split().",
+      "deepchem_workflow": "dc.data.NumpyDataset with X, y, w, and ids.",
+      "learning_note": "DeepChem packages model-ready arrays into a Dataset object."
+    },
+    {
+      "area": "Featurization",
+      "tdc_workflow": "custom RDKit Morgan fingerprint helper.",
+      "deepchem_workflow": "dc.feat featurizer objects with a shared featurize() method.",
+      "learning_note": "DeepChem standardizes feature generation and makes swapping featurizers easier."
+    },
+    {
+      "area": "Splitting",
+      "tdc_workflow": "official train/valid/test split from TDC.",
+      "deepchem_workflow": "RandomSplitter(seed=7) for the toy dataset.",
+      "learning_note": "The TDC split is benchmark-oriented; the DeepChem split is learning-oriented."
+    },
+    {
+      "area": "Model API",
+      "tdc_workflow": "model.fit(X_train, y_train) and direct sklearn predict.",
+      "deepchem_workflow": "SklearnModel.fit(Dataset), predict(Dataset), evaluate(Dataset).",
+      "learning_note": "DeepChem changes the modeling interface even when the estimator is familiar."
+    },
+    {
+      "area": "Metrics",
+      "tdc_workflow": "MAE, RMSE, and R2 computed with helper functions.",
+      "deepchem_workflow": "dc.metrics.Metric(mean_absolute_error) passed to model.evaluate().",
+      "learning_note": "DeepChem wraps metrics to fit its model evaluation API."
+    },
+    {
+      "area": "Outputs",
+      "tdc_workflow": "CSV metrics, CSV predictions, plot, and Markdown report.",
+      "deepchem_workflow": "JSON reports plus Markdown learning logs.",
+      "learning_note": "TDC outputs look portfolio-ready; DeepChem outputs are still learning artifacts."
+    },
+    {
+      "area": "Debugging habit",
+      "tdc_workflow": "inspect DataFrame columns and feature matrices.",
+      "deepchem_workflow": "inspect Dataset X/y/w/ids and featurizer output types.",
+      "learning_note": "DeepChem requires object inspection before assuming array shapes."
+    }
+  ],
+  "takeaways": [
+    "TDC is excellent for benchmark-oriented tasks and official splits.",
+    "DeepChem is excellent for learning molecular ML abstractions: Dataset, featurizer, splitter, model, and metric.",
+    "The completed TDC project is a stronger portfolio artifact right now.",
+    "The DeepChem track is currently a controlled API-learning scaffold.",
+    "The next useful DeepChem step is to move from toy molecules to a real tutorial or MoleculeNet dataset."
+  ],
+  "day6_answer": "The TDC workflow is more explicit and benchmark-oriented; the DeepChem workflow is more object-oriented and abstraction-heavy. Both are useful, but they teach different engineering habits."
+}

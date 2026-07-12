@@ -1,0 +1,273 @@
+{
+  "deepchem_version": "2.8.0",
+  "date": "2026-07-09",
+  "purpose": "Load an official DeepChem MoleculeNet dataset and run a first baseline workflow.",
+  "dataset": {
+    "loader": "dc.molnet.load_delaney",
+    "common_name": "Delaney / ESOL",
+    "task_type": "regression",
+    "property": "aqueous solubility, measured as log solubility in mol/L",
+    "featurizer": "ECFP",
+    "splitter": "scaffold",
+    "transformers": [
+      "NormalizationTransformer"
+    ],
+    "tasks": [
+      "measured log solubility in mols per litre"
+    ],
+    "data_dir": "/Users/liangchenyu/Documents/\u672a\u6765\u89c4\u5212/DeepChem/data/raw/day08_delaney",
+    "save_dir": "/Users/liangchenyu/Documents/\u672a\u6765\u89c4\u5212/DeepChem/data/processed/day08_delaney"
+  },
+  "splits": {
+    "train": {
+      "name": "train",
+      "n_samples": 902,
+      "X_shape": [
+        902,
+        1024
+      ],
+      "y_shape": [
+        902,
+        1
+      ],
+      "w_shape": [
+        902,
+        1
+      ],
+      "ids_shape": [
+        902
+      ],
+      "X_dtype": "float64",
+      "y_dtype": "float64",
+      "w_dtype": "float64",
+      "ids_preview": [
+        "CC(C)=CCCC(C)=CC(=O)",
+        "CCCC=C",
+        "CCCCCCCCCCCCCC",
+        "CC(C)Cl",
+        "CCC(C)CO"
+      ],
+      "transformed_y_mean": -3.7811586825371185e-16,
+      "transformed_y_min": -4.22558779586744,
+      "transformed_y_max": 2.1516543084328825,
+      "original_y_mean": -2.8668758314855878,
+      "original_y_min": -11.6,
+      "original_y_max": 1.5799999999999996
+    },
+    "valid": {
+      "name": "valid",
+      "n_samples": 113,
+      "X_shape": [
+        113,
+        1024
+      ],
+      "y_shape": [
+        113,
+        1
+      ],
+      "w_shape": [
+        113,
+        1
+      ],
+      "ids_shape": [
+        113
+      ],
+      "X_dtype": "float64",
+      "y_dtype": "float64",
+      "w_dtype": "float64",
+      "ids_preview": [
+        "Nc1ncnc2nc[nH]c12 ",
+        "Nc1nc(O)nc2nc[nH]c12 ",
+        "Fc1cccc(F)c1C(=O)NC(=O)Nc2cc(Cl)c(F)c(Cl)c2F ",
+        "Fc1cccc(F)c1C(=O)NC(=O)Nc2ccc(Cl)cc2",
+        "CC(=O)OC3(CCC4C2C=C(C)C1=CC(=O)CCC1(C)C2CCC34C)C(C)=O "
+      ],
+      "transformed_y_mean": -0.4346454887697792,
+      "transformed_y_min": -3.128198942107719,
+      "transformed_y_max": 1.9194026991715658,
+      "original_y_mean": -3.76516814159292,
+      "original_y_min": -9.332,
+      "original_y_max": 1.1
+    },
+    "test": {
+      "name": "test",
+      "n_samples": 113,
+      "X_shape": [
+        113,
+        1024
+      ],
+      "y_shape": [
+        113,
+        1
+      ],
+      "w_shape": [
+        113,
+        1
+      ],
+      "ids_shape": [
+        113
+      ],
+      "X_dtype": "float64",
+      "y_dtype": "float64",
+      "w_dtype": "float64",
+      "ids_preview": [
+        "c1cc2ccc3cccc4ccc(c1)c2c34",
+        "Cc1cc(=O)[nH]c(=S)[nH]1",
+        "Oc1ccc(cc1)C2(OC(=O)c3ccccc23)c4ccc(O)cc4 ",
+        "c1ccc2c(c1)cc3ccc4cccc5ccc2c3c45",
+        "C1=Cc2cccc3cccc1c23"
+      ],
+      "transformed_y_mean": -0.45033874370972626,
+      "transformed_y_min": -2.8727221719202705,
+      "transformed_y_max": 1.9048869735927334,
+      "original_y_mean": -3.797601769911504,
+      "original_y_min": -8.804,
+      "original_y_max": 1.0699999999999998
+    }
+  },
+  "metric": "dc.metrics.Metric(dc.metrics.mean_absolute_error, mode='regression')",
+  "reference_baseline": {
+    "model_name": "mean_baseline_reference",
+    "estimator": "DummyRegressor",
+    "train_mean_absolute_error": 1.6416120471384112,
+    "valid_mean_absolute_error": 1.6358304063732512,
+    "test_mean_absolute_error": 1.775907972450601,
+    "test_prediction_preview": [
+      {
+        "smiles": "c1cc2ccc3cccc4ccc(c1)c2c34",
+        "true_log_solubility": -6.176,
+        "predicted_log_solubility": -2.8668758314855878,
+        "absolute_error": 3.3091241685144124
+      },
+      {
+        "smiles": "Cc1cc(=O)[nH]c(=S)[nH]1",
+        "true_log_solubility": -2.436,
+        "predicted_log_solubility": -2.8668758314855878,
+        "absolute_error": 0.43087583148558783
+      },
+      {
+        "smiles": "Oc1ccc(cc1)C2(OC(=O)c3ccccc23)c4ccc(O)cc4 ",
+        "true_log_solubility": -2.9,
+        "predicted_log_solubility": -2.8668758314855878,
+        "absolute_error": 0.03312416851441213
+      },
+      {
+        "smiles": "c1ccc2c(c1)cc3ccc4cccc5ccc2c3c45",
+        "true_log_solubility": -8.699,
+        "predicted_log_solubility": -2.8668758314855878,
+        "absolute_error": 5.832124168514412
+      },
+      {
+        "smiles": "C1=Cc2cccc3cccc1c23",
+        "true_log_solubility": -3.96,
+        "predicted_log_solubility": -2.8668758314855878,
+        "absolute_error": 1.0931241685144122
+      },
+      {
+        "smiles": "CC1CO1",
+        "true_log_solubility": -0.5899999999999999,
+        "predicted_log_solubility": -2.8668758314855878,
+        "absolute_error": 2.276875831485588
+      },
+      {
+        "smiles": "CCN2c1ccccc1N(C)C(=S)c3cccnc23 ",
+        "true_log_solubility": -4.706,
+        "predicted_log_solubility": -2.8668758314855878,
+        "absolute_error": 1.8391241685144126
+      },
+      {
+        "smiles": "CC12CCC3C(CCc4cc(O)ccc34)C2CCC1=O",
+        "true_log_solubility": -3.955,
+        "predicted_log_solubility": -2.8668758314855878,
+        "absolute_error": 1.0881241685144123
+      },
+      {
+        "smiles": "Cn2cc(c1ccccc1)c(=O)c(c2)c3cccc(c3)C(F)(F)F",
+        "true_log_solubility": -4.445,
+        "predicted_log_solubility": -2.8668758314855878,
+        "absolute_error": 1.5781241685144125
+      },
+      {
+        "smiles": "ClC(Cl)(Cl)C(NC=O)N1C=CN(C=C1)C(NC=O)C(Cl)(Cl)Cl ",
+        "true_log_solubility": -4.19,
+        "predicted_log_solubility": -2.8668758314855878,
+        "absolute_error": 1.3231241685144126
+      }
+    ]
+  },
+  "primary_model": {
+    "model_name": "random_forest_ecfp",
+    "estimator": "RandomForestRegressor",
+    "train_mean_absolute_error": 0.32623211604907787,
+    "valid_mean_absolute_error": 1.393965940131648,
+    "test_mean_absolute_error": 1.3332899143712726,
+    "test_prediction_preview": [
+      {
+        "smiles": "c1cc2ccc3cccc4ccc(c1)c2c34",
+        "true_log_solubility": -6.176,
+        "predicted_log_solubility": -3.3959599999999996,
+        "absolute_error": 2.7800400000000005
+      },
+      {
+        "smiles": "Cc1cc(=O)[nH]c(=S)[nH]1",
+        "true_log_solubility": -2.436,
+        "predicted_log_solubility": -3.2751799999999998,
+        "absolute_error": 0.8391799999999998
+      },
+      {
+        "smiles": "Oc1ccc(cc1)C2(OC(=O)c3ccccc23)c4ccc(O)cc4 ",
+        "true_log_solubility": -2.9,
+        "predicted_log_solubility": -1.2609200000000005,
+        "absolute_error": 1.6390799999999994
+      },
+      {
+        "smiles": "c1ccc2c(c1)cc3ccc4cccc5ccc2c3c45",
+        "true_log_solubility": -8.699,
+        "predicted_log_solubility": -6.753810000000002,
+        "absolute_error": 1.9451899999999975
+      },
+      {
+        "smiles": "C1=Cc2cccc3cccc1c23",
+        "true_log_solubility": -3.96,
+        "predicted_log_solubility": -3.08057,
+        "absolute_error": 0.8794300000000002
+      },
+      {
+        "smiles": "CC1CO1",
+        "true_log_solubility": -0.5899999999999999,
+        "predicted_log_solubility": -1.8485999999999991,
+        "absolute_error": 1.2585999999999993
+      },
+      {
+        "smiles": "CCN2c1ccccc1N(C)C(=S)c3cccnc23 ",
+        "true_log_solubility": -4.706,
+        "predicted_log_solubility": -3.0032099999999997,
+        "absolute_error": 1.7027900000000007
+      },
+      {
+        "smiles": "CC12CCC3C(CCc4cc(O)ccc34)C2CCC1=O",
+        "true_log_solubility": -3.955,
+        "predicted_log_solubility": -4.284390000000001,
+        "absolute_error": 0.32939000000000096
+      },
+      {
+        "smiles": "Cn2cc(c1ccccc1)c(=O)c(c2)c3cccc(c3)C(F)(F)F",
+        "true_log_solubility": -4.445,
+        "predicted_log_solubility": -3.37139,
+        "absolute_error": 1.0736100000000004
+      },
+      {
+        "smiles": "ClC(Cl)(Cl)C(NC=O)N1C=CN(C=C1)C(NC=O)C(Cl)(Cl)Cl ",
+        "true_log_solubility": -4.19,
+        "predicted_log_solubility": -1.7497900000000006,
+        "absolute_error": 2.4402099999999995
+      }
+    ]
+  },
+  "interpretation": {
+    "why_this_dataset": "Delaney/ESOL is small, official, and regression-based, so it is a good first real DeepChem dataset.",
+    "what_changed_from_week1": "DeepChem now supplies tasks, datasets, transformers, and a chemically meaningful scaffold split.",
+    "label_note": "Because a NormalizationTransformer is used, Dataset.y is transformed; original_y_* fields restore labels to the original log-solubility scale.",
+    "result_scope": "This is a learning baseline, not a leaderboard or publication-quality benchmark."
+  }
+}

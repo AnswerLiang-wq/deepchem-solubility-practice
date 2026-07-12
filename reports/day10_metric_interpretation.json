@@ -1,0 +1,42 @@
+{
+  "date": "2026-07-12",
+  "source_report": "DeepChem/reports/day09_data_diagnostics.json",
+  "dataset": {
+    "name": "Delaney / ESOL",
+    "task_type": "regression",
+    "tasks": [
+      "measured log solubility in mols per litre"
+    ],
+    "splitter": "scaffold",
+    "featurizer": "ECFP",
+    "transformers": [
+      "NormalizationTransformer"
+    ]
+  },
+  "data_readiness": {
+    "task_defined": true,
+    "three_splits_present": true,
+    "split_alignment_passed": true,
+    "same_feature_dimension": true,
+    "normalization_transformer_present": true,
+    "original_label_scale_recorded": true
+  },
+  "metric_interpretation": {
+    "baseline_test_mae": 1.775907972450601,
+    "random_forest_train_mae": 0.32623211604907787,
+    "random_forest_valid_mae": 1.393965940131648,
+    "random_forest_test_mae": 1.3332899143712726,
+    "absolute_test_mae_improvement": 0.4426180580793284,
+    "relative_test_mae_improvement": 0.24923479422672637,
+    "valid_train_gap": 1.0677338240825702,
+    "test_train_gap": 1.0070577983221947,
+    "valid_train_gap_class": "large",
+    "test_train_gap_class": "large"
+  },
+  "student_takeaways": {
+    "baseline_meaning": "The mean baseline asks whether the model beats always predicting the training-set average label.",
+    "model_meaning": "The Random Forest improves over the baseline on test MAE, so the ECFP features contain useful signal for this task.",
+    "gap_meaning": "The train MAE is much lower than valid/test MAE, so the model fits the training data far better than held-out scaffold splits.",
+    "claim_boundary": "This is a learning result. It supports workflow understanding, not a benchmark or publication claim."
+  }
+}
