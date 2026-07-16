@@ -1,0 +1,594 @@
+{
+  "date": "2026-07-15",
+  "purpose": "Audit a labeled OChemUnseen dataset before one frozen external evaluation.",
+  "source": {
+    "download_date": "2026-07-15",
+    "dataset_title": "Replication Data for: Towards the improvement of thermodynamic solubility prediction \u2013 a review",
+    "repository": "Recherche Data Gouv",
+    "dataset_doi": "10.57745/CZVZIA",
+    "dataset_url": "https://entrepot.recherche.data.gouv.fr/dataset.xhtml?persistentId=doi:10.57745/CZVZIA",
+    "repository_version": "2.0",
+    "repository_release_time": "2024-12-04T10:04:13Z",
+    "file_name_in_repository": "OChemUnseen.csv",
+    "dataverse_file_id": 156689,
+    "file_persistent_id": "10.57745/USDYEA",
+    "downloaded_file": "OChemUnseen.source.csv",
+    "expected_md5": "ea3fc03375dc330ddba5ecfebccddd53",
+    "original_row_count_excluding_header": 2251,
+    "license": "Etalab Open Licence 2.0",
+    "license_url": "https://spdx.org/licenses/etalab-2.0.html",
+    "related_publication": {
+      "citation": "Llompart P, Minoletti C, Baybekov S, et al. Will we ever be able to accurately predict solubility? Scientific Data. 2024;11:303.",
+      "doi": "10.1038/s41597-024-03105-6",
+      "url": "https://www.nature.com/articles/s41597-024-03105-6"
+    },
+    "repository_description": "Solubility data from OChem, curated and orthogonal to AqSolDB.",
+    "label_definition_from_publication": "Base-10 logarithm of thermodynamic solubility in water, expressed in mol/L, at pH 7 (+/-1) and approximately 300 K.",
+    "original_columns": [
+      "SMILES",
+      "LogS"
+    ],
+    "prior_use_in_this_learning_track": false,
+    "observed_md5": "ea3fc03375dc330ddba5ecfebccddd53",
+    "checksum_match": true
+  },
+  "label_and_conditions": {
+    "label_column": "measured_log_solubility",
+    "unit": "log10(mol/L)",
+    "source_definition": "Base-10 logarithm of thermodynamic solubility in water, expressed in mol/L, at pH 7 (+/-1) and approximately 300 K.",
+    "comparison_with_esol": "same broad aqueous-solubility property, base-10 molar scale, and near-room-temperature context; not an exact endpoint match because ESOL mixes ionized and unionized measurements without one uniform pH protocol",
+    "evaluation_interpretation": "external transportability under endpoint/condition shift, not same-assay replication"
+  },
+  "counts": {
+    "source_rows": 2251,
+    "finite_label_rows": 2251,
+    "parseable_smiles_rows": 2250,
+    "invalid_rows_excluded": 1,
+    "duplicate_connectivity_groups_excluded": 42,
+    "duplicate_connectivity_rows_excluded": 93,
+    "delaney_overlap_rows_excluded": 80,
+    "prepared_rows": 2077
+  },
+  "invalid_rows": [
+    {
+      "source_order": 668,
+      "smiles": "F[P](F)(F)(F)(F)F.N#[N+]c1ccccc1",
+      "raw_label": "-1.4438",
+      "finite_label": true,
+      "rdkit_parseable": false
+    }
+  ],
+  "duplicate_connectivity_examples": [
+    {
+      "source_order": 2,
+      "source_smiles": "CCC1(CC)C(=O)NC(=O)NC1=O",
+      "measured_log_solubility": -1.39,
+      "canonical_smiles": "CCC1(CC)C(=O)NC(=O)NC1=O",
+      "inchi_key": "FTOAOBMCPZCFFF-UHFFFAOYSA-N",
+      "connectivity_key": "FTOAOBMCPZCFFF",
+      "murcko_scaffold": "O=C1CC(=O)NC(=O)N1",
+      "molecular_weight": 184.195,
+      "mol_logp": 0.15879999999999994
+    },
+    {
+      "source_order": 15,
+      "source_smiles": "CCCCc1c(C)nc(N(C)C)nc1O",
+      "measured_log_solubility": -2.24,
+      "canonical_smiles": "CCCCc1c(C)nc(N(C)C)nc1O",
+      "inchi_key": "CJHXCRMKMMBYJQ-UHFFFAOYSA-N",
+      "connectivity_key": "CJHXCRMKMMBYJQ",
+      "murcko_scaffold": "c1cncnc1",
+      "molecular_weight": 209.29299999999998,
+      "mol_logp": 1.8992200000000001
+    },
+    {
+      "source_order": 20,
+      "source_smiles": "S=c1ncc2nccnc2[nH]1",
+      "measured_log_solubility": -2.36,
+      "canonical_smiles": "S=c1ncc2nccnc2[nH]1",
+      "inchi_key": "DAAQPMSPBHQGQA-UHFFFAOYSA-N",
+      "connectivity_key": "DAAQPMSPBHQGQA",
+      "murcko_scaffold": "S=c1ncc2nccnc2[nH]1",
+      "molecular_weight": 164.19299999999998,
+      "mol_logp": 1.0823899999999997
+    },
+    {
+      "source_order": 21,
+      "source_smiles": "Oc1ncnc2[nH]ncc12",
+      "measured_log_solubility": -2.38,
+      "canonical_smiles": "Oc1ncnc2[nH]ncc12",
+      "inchi_key": "OFCNXPDARWKPPY-UHFFFAOYSA-N",
+      "connectivity_key": "OFCNXPDARWKPPY",
+      "murcko_scaffold": "c1ncc2cn[nH]c2n1",
+      "molecular_weight": 136.114,
+      "mol_logp": 0.058499999999999885
+    },
+    {
+      "source_order": 27,
+      "source_smiles": "S=c1[nH]cnc2nccnc12",
+      "measured_log_solubility": -2.77,
+      "canonical_smiles": "S=c1[nH]cnc2nccnc12",
+      "inchi_key": "GTLUQRDIJWHQGF-UHFFFAOYSA-N",
+      "connectivity_key": "GTLUQRDIJWHQGF",
+      "murcko_scaffold": "S=c1[nH]cnc2nccnc12",
+      "molecular_weight": 164.193,
+      "mol_logp": 1.0823899999999997
+    },
+    {
+      "source_order": 34,
+      "source_smiles": "CCCCc1c(C)nc(NCC)nc1O",
+      "measured_log_solubility": -3.02,
+      "canonical_smiles": "CCCCc1c(C)nc(NCC)nc1O",
+      "inchi_key": "BBXXLROWFHWFQY-UHFFFAOYSA-N",
+      "connectivity_key": "BBXXLROWFHWFQY",
+      "murcko_scaffold": "c1cncnc1",
+      "molecular_weight": 209.29299999999998,
+      "mol_logp": 2.2650200000000003
+    },
+    {
+      "source_order": 39,
+      "source_smiles": "Sc1nc2ccccc2s1",
+      "measured_log_solubility": -3.18,
+      "canonical_smiles": "Sc1nc2ccccc2s1",
+      "inchi_key": "YXIWHUQXZSMYRE-UHFFFAOYSA-N",
+      "connectivity_key": "YXIWHUQXZSMYRE",
+      "murcko_scaffold": "c1ccc2scnc2c1",
+      "molecular_weight": 167.25799999999998,
+      "mol_logp": 2.585
+    },
+    {
+      "source_order": 48,
+      "source_smiles": "O=c1[nH]cnc2nc[nH]c12",
+      "measured_log_solubility": -2.29,
+      "canonical_smiles": "O=c1[nH]cnc2nc[nH]c12",
+      "inchi_key": "FDGQSTZJBFJUBT-UHFFFAOYSA-N",
+      "connectivity_key": "FDGQSTZJBFJUBT",
+      "murcko_scaffold": "O=c1[nH]cnc2nc[nH]c12",
+      "molecular_weight": 136.114,
+      "mol_logp": -0.35380000000000006
+    },
+    {
+      "source_order": 105,
+      "source_smiles": "OCC1OC(n2cnc3c(O)ncnc32)C(O)C1O",
+      "measured_log_solubility": -1.23,
+      "canonical_smiles": "OCC1OC(n2cnc3c(O)ncnc32)C(O)C1O",
+      "inchi_key": "UGQMRVRMYYASKQ-UHFFFAOYSA-N",
+      "connectivity_key": "UGQMRVRMYYASKQ",
+      "murcko_scaffold": "c1ncc2ncn(C3CCCO3)c2n1",
+      "molecular_weight": 268.22900000000004,
+      "mol_logp": -1.8566000000000003
+    },
+    {
+      "source_order": 106,
+      "source_smiles": "CNC(=NC#N)NCCSCc1nc[nH]c1C",
+      "measured_log_solubility": -1.35,
+      "canonical_smiles": "CNC(=NC#N)NCCSCc1nc[nH]c1C",
+      "inchi_key": "AQIXAKUUQRKLND-UHFFFAOYSA-N",
+      "connectivity_key": "AQIXAKUUQRKLND",
+      "murcko_scaffold": "c1c[nH]cn1",
+      "molecular_weight": 252.347,
+      "mol_logp": 0.5973999999999997
+    },
+    {
+      "source_order": 109,
+      "source_smiles": "Oc1ccnc(S)n1",
+      "measured_log_solubility": -2.26,
+      "canonical_smiles": "Oc1ccnc(S)n1",
+      "inchi_key": "ZEMGGZBWXRYJHK-UHFFFAOYSA-N",
+      "connectivity_key": "ZEMGGZBWXRYJHK",
+      "murcko_scaffold": "c1cncnc1",
+      "molecular_weight": 128.15599999999998,
+      "mol_logp": 0.47089999999999993
+    },
+    {
+      "source_order": 111,
+      "source_smiles": "O=c1[nH]cnc2c1ncn2C1OC(CO)C(O)C1O",
+      "measured_log_solubility": -1.23,
+      "canonical_smiles": "O=c1[nH]cnc2c1ncn2C1OC(CO)C(O)C1O",
+      "inchi_key": "UGQMRVRMYYASKQ-UHFFFAOYSA-N",
+      "connectivity_key": "UGQMRVRMYYASKQ",
+      "murcko_scaffold": "O=c1[nH]cnc2c1ncn2C1CCCO1",
+      "molecular_weight": 268.229,
+      "mol_logp": -2.2689
+    },
+    {
+      "source_order": 144,
+      "source_smiles": "CNC(=NCCSCc1nc[nH]c1C)NC#N",
+      "measured_log_solubility": -1.61,
+      "canonical_smiles": "CNC(=NCCSCc1nc[nH]c1C)NC#N",
+      "inchi_key": "AQIXAKUUQRKLND-UHFFFAOYSA-N",
+      "connectivity_key": "AQIXAKUUQRKLND",
+      "murcko_scaffold": "c1c[nH]cn1",
+      "molecular_weight": 252.347,
+      "mol_logp": 0.5974
+    },
+    {
+      "source_order": 153,
+      "source_smiles": "OCC1CCC(n2cnc3c(O)ncnc32)O1",
+      "measured_log_solubility": -0.9,
+      "canonical_smiles": "OCC1CCC(n2cnc3c(O)ncnc32)O1",
+      "inchi_key": "BXZVVICBKDXVGW-UHFFFAOYSA-N",
+      "connectivity_key": "BXZVVICBKDXVGW",
+      "murcko_scaffold": "c1ncc2ncn(C3CCCO3)c2n1",
+      "molecular_weight": 236.23100000000002,
+      "mol_logp": 0.20180000000000003
+    },
+    {
+      "source_order": 159,
+      "source_smiles": "CCC(C)C1(CC)C(=O)NC(=O)NC1=O",
+      "measured_log_solubility": -2.39,
+      "canonical_smiles": "CCC(C)C1(CC)C(=O)NC(=O)NC1=O",
+      "inchi_key": "ZRIHAIZYIMGOAB-UHFFFAOYSA-N",
+      "connectivity_key": "ZRIHAIZYIMGOAB",
+      "murcko_scaffold": "O=C1CC(=O)NC(=O)N1",
+      "molecular_weight": 212.249,
+      "mol_logp": 0.7948999999999999
+    },
+    {
+      "source_order": 171,
+      "source_smiles": "Oc1ncc2nccnc2n1",
+      "measured_log_solubility": -1.947,
+      "canonical_smiles": "Oc1ncc2nccnc2n1",
+      "inchi_key": "VWXIHLCLIOQWRA-UHFFFAOYSA-N",
+      "connectivity_key": "VWXIHLCLIOQWRA",
+      "murcko_scaffold": "c1cnc2ncncc2n1",
+      "molecular_weight": 148.125,
+      "mol_logp": 0.1253999999999998
+    },
+    {
+      "source_order": 175,
+      "source_smiles": "O=c1[nH]cnc2[nH]ncc12",
+      "measured_log_solubility": -2.266,
+      "canonical_smiles": "O=c1[nH]cnc2[nH]ncc12",
+      "inchi_key": "OFCNXPDARWKPPY-UHFFFAOYSA-N",
+      "connectivity_key": "OFCNXPDARWKPPY",
+      "murcko_scaffold": "O=c1[nH]cnc2[nH]ncc12",
+      "molecular_weight": 136.114,
+      "mol_logp": -0.35380000000000006
+    },
+    {
+      "source_order": 176,
+      "source_smiles": "Nc1nc[nH]n1",
+      "measured_log_solubility": 0.522,
+      "canonical_smiles": "Nc1nc[nH]n1",
+      "inchi_key": "KLSJWNVTNUYHDU-UHFFFAOYSA-N",
+      "connectivity_key": "KLSJWNVTNUYHDU",
+      "murcko_scaffold": "c1nc[nH]n1",
+      "molecular_weight": 84.082,
+      "mol_logp": -0.6131000000000002
+    },
+    {
+      "source_order": 188,
+      "source_smiles": "Nc1nc(O)nc2nc[nH]c12",
+      "measured_log_solubility": -3.401,
+      "canonical_smiles": "Nc1nc(O)nc2nc[nH]c12",
+      "inchi_key": "DRAVOWXCEBXPTN-UHFFFAOYSA-N",
+      "connectivity_key": "DRAVOWXCEBXPTN",
+      "murcko_scaffold": "c1ncc2[nH]cnc2n1",
+      "molecular_weight": 151.129,
+      "mol_logp": -0.3593
+    },
+    {
+      "source_order": 193,
+      "source_smiles": "O=c1ccnc([S-])[nH]1",
+      "measured_log_solubility": -2.273,
+      "canonical_smiles": "O=c1ccnc([S-])[nH]1",
+      "inchi_key": "ZEMGGZBWXRYJHK-UHFFFAOYSA-M",
+      "connectivity_key": "ZEMGGZBWXRYJHK",
+      "murcko_scaffold": "O=c1ccnc[nH]1",
+      "molecular_weight": 127.14800000000001,
+      "mol_logp": -0.3243
+    }
+  ],
+  "delaney_overlap_examples": [
+    {
+      "source_order": 12,
+      "source_smiles": "Nc1ccccc1[N+](=O)[O-]",
+      "measured_log_solubility": -1.96,
+      "canonical_smiles": "Nc1ccccc1[N+](=O)[O-]",
+      "inchi_key": "DPJCXCZTLWNFOH-UHFFFAOYSA-N",
+      "connectivity_key": "DPJCXCZTLWNFOH",
+      "murcko_scaffold": "c1ccccc1",
+      "molecular_weight": 138.126,
+      "mol_logp": 1.177
+    },
+    {
+      "source_order": 14,
+      "source_smiles": "Nc1ncnc2[nH]cnc12",
+      "measured_log_solubility": -2.12,
+      "canonical_smiles": "Nc1ncnc2[nH]cnc12",
+      "inchi_key": "GFFGJBXGBJISGV-UHFFFAOYSA-N",
+      "connectivity_key": "GFFGJBXGBJISGV",
+      "murcko_scaffold": "c1ncc2nc[nH]c2n1",
+      "molecular_weight": 135.13,
+      "mol_logp": -0.0648999999999999
+    },
+    {
+      "source_order": 19,
+      "source_smiles": "CCOC(=O)c1ccc(O)cc1",
+      "measured_log_solubility": -2.35,
+      "canonical_smiles": "CCOC(=O)c1ccc(O)cc1",
+      "inchi_key": "NUVBSKCKDOMJSU-UHFFFAOYSA-N",
+      "connectivity_key": "NUVBSKCKDOMJSU",
+      "murcko_scaffold": "c1ccccc1",
+      "molecular_weight": 166.176,
+      "mol_logp": 1.5689
+    },
+    {
+      "source_order": 25,
+      "source_smiles": "Oc1cccc2ncccc12",
+      "measured_log_solubility": -2.54,
+      "canonical_smiles": "Oc1cccc2ncccc12",
+      "inchi_key": "GYESAYHWISMZOK-UHFFFAOYSA-N",
+      "connectivity_key": "GYESAYHWISMZOK",
+      "murcko_scaffold": "c1ccc2ncccc2c1",
+      "molecular_weight": 145.161,
+      "mol_logp": 1.9404
+    },
+    {
+      "source_order": 28,
+      "source_smiles": "Cn1c(=O)on(-c2ccc(Cl)c(Cl)c2)c1=O",
+      "measured_log_solubility": -2.82,
+      "canonical_smiles": "Cn1c(=O)on(-c2ccc(Cl)c(Cl)c2)c1=O",
+      "inchi_key": "LRUUNMYPIBZBQH-UHFFFAOYSA-N",
+      "connectivity_key": "LRUUNMYPIBZBQH",
+      "murcko_scaffold": "O=c1[nH]c(=O)n(-c2ccccc2)o1",
+      "molecular_weight": 261.064,
+      "mol_logp": 1.4359999999999997
+    },
+    {
+      "source_order": 35,
+      "source_smiles": "O=c1c(O)c(-c2ccc(O)cc2O)oc2cc([O-])cc(O)c12",
+      "measured_log_solubility": -3.08,
+      "canonical_smiles": "O=c1c(O)c(-c2ccc(O)cc2O)oc2cc([O-])cc(O)c12",
+      "inchi_key": "YXOLAZRVSSWPPT-UHFFFAOYSA-M",
+      "connectivity_key": "YXOLAZRVSSWPPT",
+      "murcko_scaffold": "O=c1cc(-c2ccccc2)oc2ccccc12",
+      "molecular_weight": 301.23,
+      "mol_logp": 1.3559999999999997
+    },
+    {
+      "source_order": 38,
+      "source_smiles": "O=C(Nc1ccccc1)Nc1ccccc1",
+      "measured_log_solubility": -3.15,
+      "canonical_smiles": "O=C(Nc1ccccc1)Nc1ccccc1",
+      "inchi_key": "GWEHVDNNLFDJLR-UHFFFAOYSA-N",
+      "connectivity_key": "GWEHVDNNLFDJLR",
+      "murcko_scaffold": "O=C(Nc1ccccc1)Nc1ccccc1",
+      "molecular_weight": 212.25199999999998,
+      "mol_logp": 3.3306000000000013
+    },
+    {
+      "source_order": 44,
+      "source_smiles": "NC(=O)NC1NC(=O)NC1=O",
+      "measured_log_solubility": -1.6,
+      "canonical_smiles": "NC(=O)NC1NC(=O)NC1=O",
+      "inchi_key": "POJWUDADGALRAB-UHFFFAOYSA-N",
+      "connectivity_key": "POJWUDADGALRAB",
+      "murcko_scaffold": "O=C1CNC(=O)N1",
+      "molecular_weight": 158.117,
+      "mol_logp": -2.1798
+    },
+    {
+      "source_order": 47,
+      "source_smiles": "COc1ccccc1O",
+      "measured_log_solubility": -1.96,
+      "canonical_smiles": "COc1ccccc1O",
+      "inchi_key": "LHGVFZTZFXWLCP-UHFFFAOYSA-N",
+      "connectivity_key": "LHGVFZTZFXWLCP",
+      "murcko_scaffold": "c1ccccc1",
+      "molecular_weight": 124.13899999999997,
+      "mol_logp": 1.4008
+    },
+    {
+      "source_order": 50,
+      "source_smiles": "CNC(=O)Oc1cccc([NH+]=CN(C)C)c1",
+      "measured_log_solubility": -2.34,
+      "canonical_smiles": "CNC(=O)Oc1cccc([NH+]=CN(C)C)c1",
+      "inchi_key": "RMFNNCGOSPBBAD-UHFFFAOYSA-O",
+      "connectivity_key": "RMFNNCGOSPBBAD",
+      "murcko_scaffold": "c1ccccc1",
+      "molecular_weight": 222.268,
+      "mol_logp": -0.29319999999999946
+    },
+    {
+      "source_order": 54,
+      "source_smiles": "O=C(c1ccccc1)C(O)c1ccccc1",
+      "measured_log_solubility": -2.85,
+      "canonical_smiles": "O=C(c1ccccc1)C(O)c1ccccc1",
+      "inchi_key": "ISAOCJYIOMOJEB-UHFFFAOYSA-N",
+      "connectivity_key": "ISAOCJYIOMOJEB",
+      "murcko_scaffold": "O=C(Cc1ccccc1)c1ccccc1",
+      "molecular_weight": 212.248,
+      "mol_logp": 2.602900000000001
+    },
+    {
+      "source_order": 58,
+      "source_smiles": "CC(=O)CC(c1ccccc1)c1c([O-])c2ccccc2oc1=O",
+      "measured_log_solubility": -3.89,
+      "canonical_smiles": "CC(=O)CC(c1ccccc1)c1c([O-])c2ccccc2oc1=O",
+      "inchi_key": "PJVWKTKQMONHTI-UHFFFAOYSA-M",
+      "connectivity_key": "PJVWKTKQMONHTI",
+      "murcko_scaffold": "O=c1oc2ccccc2cc1Cc1ccccc1",
+      "molecular_weight": 307.32500000000005,
+      "mol_logp": 2.9776000000000007
+    },
+    {
+      "source_order": 59,
+      "source_smiles": "CN1C(C(=O)Nc2ccccn2)=C([O-])c2ccccc2S1(=O)=O",
+      "measured_log_solubility": -4.16,
+      "canonical_smiles": "CN1C(C(=O)Nc2ccccn2)=C([O-])c2ccccc2S1(=O)=O",
+      "inchi_key": "QYSPLQLAKJAUJT-UHFFFAOYSA-M",
+      "connectivity_key": "QYSPLQLAKJAUJT",
+      "murcko_scaffold": "O=C(Nc1ccccn1)C1=Cc2ccccc2S(=O)(=O)N1",
+      "molecular_weight": 330.3450000000001,
+      "mol_logp": 0.38329999999999953
+    },
+    {
+      "source_order": 61,
+      "source_smiles": "C=C(C)C1Cc2c(ccc3c2OC2COc4cc(OC)c(OC)cc4C2C3=O)O1",
+      "measured_log_solubility": -4.42,
+      "canonical_smiles": "C=C(C)C1Cc2c(ccc3c2OC2COc4cc(OC)c(OC)cc4C2C3=O)O1",
+      "inchi_key": "JUVIOZPCNVVQFO-UHFFFAOYSA-N",
+      "connectivity_key": "JUVIOZPCNVVQFO",
+      "murcko_scaffold": "O=C1c2ccc3c(c2OC2COc4ccccc4C12)CCO3",
+      "molecular_weight": 394.4230000000001,
+      "mol_logp": 3.7033000000000023
+    },
+    {
+      "source_order": 63,
+      "source_smiles": "CCCN(CCC)c1c([N+](=O)[O-])cc(S(N)(=O)=O)cc1[N+](=O)[O-]",
+      "measured_log_solubility": -5.16,
+      "canonical_smiles": "CCCN(CCC)c1c([N+](=O)[O-])cc(S(N)(=O)=O)cc1[N+](=O)[O-]",
+      "inchi_key": "UNAHYJYOSSSJHH-UHFFFAOYSA-N",
+      "connectivity_key": "UNAHYJYOSSSJHH",
+      "murcko_scaffold": "c1ccccc1",
+      "molecular_weight": 346.36500000000007,
+      "mol_logp": 1.7768
+    },
+    {
+      "source_order": 64,
+      "source_smiles": "CC(C)=CC1C(C(=O)OCc2cccc(Oc3ccccc3)c2)C1(C)C",
+      "measured_log_solubility": -5.24,
+      "canonical_smiles": "CC(C)=CC1C(C(=O)OCc2cccc(Oc3ccccc3)c2)C1(C)C",
+      "inchi_key": "SBNFWQZLDJGRLK-UHFFFAOYSA-N",
+      "connectivity_key": "SBNFWQZLDJGRLK",
+      "murcko_scaffold": "O=C(OCc1cccc(Oc2ccccc2)c1)C1CC1",
+      "molecular_weight": 350.4580000000001,
+      "mol_logp": 5.760500000000005
+    },
+    {
+      "source_order": 65,
+      "source_smiles": "N#Cc1c(Cl)c(Cl)c(Cl)c(C#N)c1Cl",
+      "measured_log_solubility": -5.64,
+      "canonical_smiles": "N#Cc1c(Cl)c(Cl)c(Cl)c(C#N)c1Cl",
+      "inchi_key": "CRQQGFGUEAVUIL-UHFFFAOYSA-N",
+      "connectivity_key": "CRQQGFGUEAVUIL",
+      "murcko_scaffold": "c1ccccc1",
+      "molecular_weight": 265.914,
+      "mol_logp": 4.04356
+    },
+    {
+      "source_order": 66,
+      "source_smiles": "COP(=S)(OC)Oc1cc(Cl)c(Br)cc1Cl",
+      "measured_log_solubility": -6.09,
+      "canonical_smiles": "COP(=S)(OC)Oc1cc(Cl)c(Br)cc1Cl",
+      "inchi_key": "NYQDCVLCJXRDSK-UHFFFAOYSA-N",
+      "connectivity_key": "NYQDCVLCJXRDSK",
+      "murcko_scaffold": "c1ccccc1",
+      "molecular_weight": 366.0,
+      "mol_logp": 4.652000000000002
+    },
+    {
+      "source_order": 67,
+      "source_smiles": "CCCCC(CC)COC(=O)c1ccccc1C(=O)OCC(CC)CCCC",
+      "measured_log_solubility": -6.96,
+      "canonical_smiles": "CCCCC(CC)COC(=O)c1ccccc1C(=O)OCC(CC)CCCC",
+      "inchi_key": "BJQHLKABXJIVAM-UHFFFAOYSA-N",
+      "connectivity_key": "BJQHLKABXJIVAM",
+      "murcko_scaffold": "c1ccccc1",
+      "molecular_weight": 390.5640000000003,
+      "mol_logp": 6.433000000000007
+    },
+    {
+      "source_order": 68,
+      "source_smiles": "ClC1=C(Cl)C2(Cl)C3C4C=CC(C4)C3C1(Cl)C2(Cl)Cl",
+      "measured_log_solubility": -7.33,
+      "canonical_smiles": "ClC1=C(Cl)C2(Cl)C3C4C=CC(C4)C3C1(Cl)C2(Cl)Cl",
+      "inchi_key": "QBYJBZPUGVGKQQ-UHFFFAOYSA-N",
+      "connectivity_key": "QBYJBZPUGVGKQQ",
+      "murcko_scaffold": "C1=CC2CC1C1C3C=CC(C3)C21",
+      "molecular_weight": 364.914,
+      "mol_logp": 5.270200000000002
+    }
+  ],
+  "development_overlap_audit": {
+    "identity_rule": "first InChIKey block (connectivity), intentionally more conservative than exact isomeric SMILES",
+    "delaney_unique_connectivity_count": 1115,
+    "prepared_unique_connectivity_count": 2077,
+    "remaining_connectivity_overlap_count": 0,
+    "delaney_nonempty_scaffold_count": 268,
+    "prepared_nonempty_scaffold_count": 757,
+    "shared_nonempty_scaffold_count": 97,
+    "shared_nonempty_scaffold_fraction_of_external": 0.12813738441215325
+  },
+  "descriptive_context": {
+    "external_label": {
+      "min": -10.99,
+      "median": -2.332,
+      "mean": -2.4707371189215213,
+      "max": 1.337
+    },
+    "external_molecular_weight": {
+      "min": 42.041,
+      "median": 246.21899999999997,
+      "mean": 272.82520173326907,
+      "max": 3929.4709999999877
+    },
+    "external_mol_logp": {
+      "min": -29.014100000000475,
+      "median": 0.9721999999999998,
+      "mean": 0.9442836302359177,
+      "max": 14.286059999999969
+    },
+    "delaney_molecular_weight": {
+      "min": 16.043,
+      "median": 182.17899999999997,
+      "mean": 203.9370744680851,
+      "max": 780.9490000000001
+    },
+    "delaney_mol_logp": {
+      "min": -7.571399999999989,
+      "median": 2.3390000000000004,
+      "mean": 2.447519539007093,
+      "max": 10.388599999999993
+    }
+  },
+  "gates": [
+    {
+      "gate": "source integrity",
+      "status": "pass",
+      "evidence": "MD5 ea3fc03375dc330ddba5ecfebccddd53"
+    },
+    {
+      "gate": "required schema and finite labels",
+      "status": "pass",
+      "evidence": "required columns present; 2251/2251 finite labels"
+    },
+    {
+      "gate": "RDKit-parseable structures after documented exclusion",
+      "status": "pass_after_exclusion",
+      "evidence": "excluded 1 unparseable rows before prediction; all prepared rows parse"
+    },
+    {
+      "gate": "one connectivity record per external molecule",
+      "status": "pass_after_exclusion",
+      "evidence": "excluded 93 rows from 42 duplicate connectivity groups"
+    },
+    {
+      "gate": "no development connectivity overlap after exclusion",
+      "status": "pass",
+      "evidence": "excluded 80 overlapping rows; 0 remain"
+    },
+    {
+      "gate": "not used for Days 1-25 model selection",
+      "status": "pass",
+      "evidence": "OChemUnseen first introduced at Day26"
+    },
+    {
+      "gate": "endpoint and condition compatibility",
+      "status": "pass_with_caveat",
+      "evidence": "same log10(mol/L) aqueous thermodynamic-solubility family near room temperature; external data are standardized to pH 7 +/- 1 whereas ESOL is not uniformly pH-controlled"
+    }
+  ],
+  "decision": {
+    "audit_status": "pass_with_endpoint_shift_caveat",
+    "evaluation_authorized": true,
+    "prepared_csv": "data/external/day26_ochem_unseen.csv",
+    "label_based_filtering_performed": false,
+    "model_predictions_inspected_before_decision": false
+  },
+  "backend": {
+    "rdkit_version": "2025.03.6"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "date": "2026-07-14",
+  "purpose": "Evaluate the validation-selected GraphConv dropout across matched seeds.",
+  "backend": {
+    "deepchem_version": "2.8.0",
+    "tensorflow_version": "2.15.0",
+    "deterministic_tensorflow_ops_requested": true
+  },
+  "dataset": {
+    "name": "Delaney / ESOL",
+    "task": "measured log solubility in mols per litre",
+    "featurizer": "GraphConv",
+    "splitter": "scaffold",
+    "transformers": [
+      "NormalizationTransformer"
+    ],
+    "samples": {
+      "train": 902,
+      "valid": 113,
+      "test": 113
+    },
+    "test_evaluation_label": "post-selection reference evaluation"
+  },
+  "model": {
+    "graph_conv_layers": [
+      64,
+      64
+    ],
+    "dense_layer_size": 128,
+    "batch_size": 100,
+    "learning_rate": 0.001,
+    "epochs": 20,
+    "seeds": [
+      7,
+      21,
+      42,
+      99,
+      123
+    ]
+  },
+  "baseline_dropout": 0.0,
+  "selected_dropout": 0.2,
+  "baseline_summary": {
+    "train_mae_mean": 0.918297720523219,
+    "valid_mae_mean": 1.32120617668803,
+    "test_mae_mean": 1.3157301672684834,
+    "test_mae_sample_std": 0.060622531196466246,
+    "test_mae_min": 1.2311862614304827,
+    "test_mae_max": 1.3839300312918852,
+    "test_train_gap_mean": 0.39743244674526446
+  },
+  "selected_summary": {
+    "train_mae_mean": 0.9824496914527941,
+    "valid_mae_mean": 1.314754494236054,
+    "test_mae_mean": 1.2885107140016547,
+    "test_mae_sample_std": 0.06329372518785097,
+    "test_mae_min": 1.2370952085626903,
+    "test_mae_max": 1.3971686794362135,
+    "test_train_gap_mean": 0.30606102254886036
+  },
+  "selected_per_seed": [
+    {
+      "seed": 7,
+      "train_mae": 0.9881506959190267,
+      "valid_mae": 1.114561231845516,
+      "test_mae": 1.2518523510442356
+    },
+    {
+      "seed": 21,
+      "train_mae": 0.9490429076536877,
+      "valid_mae": 1.3872507441451354,
+      "test_mae": 1.2370952085626903
+    },
+    {
+      "seed": 42,
+      "train_mae": 1.0716282877475012,
+      "valid_mae": 1.3773267706359635,
+      "test_mae": 1.3971686794362135
+    },
+    {
+      "seed": 99,
+      "train_mae": 0.8832636680793896,
+      "valid_mae": 1.347752932217251,
+      "test_mae": 1.281267176639054
+    },
+    {
+      "seed": 123,
+      "train_mae": 1.020162897864366,
+      "valid_mae": 1.3468807923364046,
+      "test_mae": 1.2751701543260796
+    }
+  ],
+  "paired_test_comparison": [
+    {
+      "seed": 7,
+      "baseline_test_mae": 1.3516131655752874,
+      "selected_test_mae": 1.2518523510442356,
+      "selected_minus_baseline": -0.09976081453105179
+    },
+    {
+      "seed": 21,
+      "baseline_test_mae": 1.2792867625245568,
+      "selected_test_mae": 1.2370952085626903,
+      "selected_minus_baseline": -0.04219155396186647
+    },
+    {
+      "seed": 42,
+      "baseline_test_mae": 1.3326346155202045,
+      "selected_test_mae": 1.3971686794362135,
+      "selected_minus_baseline": 0.06453406391600902
+    },
+    {
+      "seed": 99,
+      "baseline_test_mae": 1.3839300312918852,
+      "selected_test_mae": 1.281267176639054,
+      "selected_minus_baseline": -0.1026628546528312
+    },
+    {
+      "seed": 123,
+      "baseline_test_mae": 1.2311862614304827,
+      "selected_test_mae": 1.2751701543260796,
+      "selected_minus_baseline": 0.0439838928955969
+    }
+  ],
+  "paired_difference_summary": {
+    "mean_selected_minus_baseline": -0.02721945326682871,
+    "sample_std_selected_minus_baseline": 0.07852824989474466,
+    "seeds_improved": 3
+  },
+  "interpretation": "Across matched seeds, the selected dropout has a 0.0272 lower mean test MAE than the baseline. Treat this as a post-selection reference result; the paired-difference spread and the earlier small validation margin limit how strongly the difference can be interpreted."
+}

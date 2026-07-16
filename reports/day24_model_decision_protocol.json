@@ -1,0 +1,83 @@
+{
+  "date": "2026-07-15",
+  "purpose": "Freeze the local model decision and specify a leakage-resistant independent-evaluation protocol after Days 15\u201323.",
+  "new_model_training_performed": false,
+  "new_test_predictions_computed": false,
+  "decision": {
+    "selected_pipeline": "RDKitDescriptors + RandomForestRegressor (100 trees)",
+    "selected_ensemble_weight": 1.0,
+    "decision_status": "frozen for the next independent evaluation only",
+    "scope": "local Delaney/ESOL learning-track decision; not a universal model ranking"
+  },
+  "evidence": {
+    "day20_graphconv": {
+      "source": "day20_graphconv_post_selection_evaluation.json",
+      "test_evaluation_label": "post-selection reference evaluation",
+      "test_mae_mean": 1.2885107140016547,
+      "test_mae_sample_std": 0.06329372518785097,
+      "paired_dropout_conclusion": "Across matched seeds, the selected dropout has a 0.0272 lower mean test MAE than the baseline. Treat this as a post-selection reference result; the paired-difference spread and the earlier small validation margin limit how strongly the difference can be interpreted."
+    },
+    "day22_direct_comparison": {
+      "source": "day22_error_pattern_stability.json",
+      "test_evaluation_label": "post-selection reference diagnostic; test set inspected in earlier learning days",
+      "graphconv_test_mae_mean": 1.2885107140016547,
+      "graphconv_test_mae_sample_std": 0.06329372518785097,
+      "descriptor_rf_test_mae_mean": 0.6888091367888748,
+      "descriptor_rf_test_mae_sample_std": 0.00818095801502576,
+      "mean_error_difference_graphconv_minus_descriptor": 0.5997015772127797,
+      "descriptor_favoured_stable_molecules": 65,
+      "graphconv_favoured_stable_molecules": 19
+    },
+    "day23_validation_selection": {
+      "source": "day23_validation_ensemble_screen.json",
+      "test_used_for_weight_selection": false,
+      "selected_descriptor_weight": 1.0,
+      "selected_validation_mae_mean": 0.6938075758112092,
+      "best_interior_descriptor_weight": 0.75,
+      "best_interior_validation_mae_mean": 0.729457516766832,
+      "margin_to_best_interior": 0.035649940955622794
+    }
+  },
+  "frozen_pipeline": {
+    "featurizer": "RDKitDescriptors",
+    "model_class": "sklearn.ensemble.RandomForestRegressor",
+    "n_estimators": 100,
+    "n_jobs": -1,
+    "seeds": [
+      7,
+      21,
+      42,
+      99,
+      123
+    ],
+    "nonfinite_descriptor_handling": "replace NaN, +inf, and -inf descriptor entries with 0.0 before fitting or predicting",
+    "label_transformer": "fit a normalization transformer on development labels only; untransform predictions before MAE",
+    "metric": "mean absolute error on original measured log solubility in mols per litre",
+    "deepchem_version": "2.8.0",
+    "rdkit_version": "2025.03.6"
+  },
+  "stop_rules": [
+    "Do not tune GraphConv architecture, dropout, epochs, or other hyperparameters on the historical split.",
+    "Do not try more ensemble weights or use the historical test set to choose an ensemble.",
+    "Do not describe historical post-selection reference scores as pristine unseen-test performance."
+  ],
+  "independent_evaluation_protocol": {
+    "required_external_data_checks": [
+      "valid and parseable SMILES",
+      "one non-missing label per molecule",
+      "same endpoint and log-solubility units/definition as development data",
+      "no exact molecular overlap with the train+validation development data",
+      "report scaffold novelty or another distribution-shift diagnostic when feasible"
+    ],
+    "refit_data": "combined historical train+validation development data only",
+    "external_data_role": "locked evaluation data; labels are not used for any preprocessing, model fitting, feature choice, seed choice, or weight choice",
+    "prediction_runs": "one fitted frozen descriptor-RF pipeline for each of the five recorded seeds",
+    "report_metrics": [
+      "external MAE for every seed in original log-solubility units",
+      "mean, sample standard deviation, and range over seeds",
+      "per-molecule residual table"
+    ],
+    "after_scoring": "do not tune against the external labels; begin a new development/validation cycle if a new model is needed"
+  },
+  "interpretation": "The evidence supports carrying forward the descriptor Random Forest as the sole frozen candidate. This is a disciplined stop decision: the current data do not justify additional GraphConv or linear-ensemble searching. Only a separately sourced, untouched labeled dataset can support the next performance claim."
+}

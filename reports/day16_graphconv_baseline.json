@@ -1,0 +1,101 @@
+{
+  "date": "2026-07-14",
+  "purpose": "Train the first DeepChem GraphConv regression baseline after backend and graph checks.",
+  "backend": {
+    "deepchem_version": "2.8.0",
+    "tensorflow_version": "2.15.0"
+  },
+  "dataset": {
+    "loader": "dc.molnet.load_delaney",
+    "name": "Delaney / ESOL",
+    "tasks": [
+      "measured log solubility in mols per litre"
+    ],
+    "featurizer": "GraphConv",
+    "splitter": "scaffold",
+    "transformers": [
+      "NormalizationTransformer"
+    ],
+    "samples": {
+      "train": 902,
+      "valid": 113,
+      "test": 113
+    }
+  },
+  "model": {
+    "class": "deepchem.models.GraphConvModel",
+    "mode": "regression",
+    "graph_conv_layers": [
+      64,
+      64
+    ],
+    "dense_layer_size": 128,
+    "dropout": 0.0,
+    "batch_size": 100,
+    "learning_rate": 0.001,
+    "epochs": 20,
+    "random_seed": 7
+  },
+  "metrics": {
+    "train_mean_absolute_error": 1.0351296367017186,
+    "valid_mean_absolute_error": 1.2378044545775264,
+    "test_mean_absolute_error": 1.2900596056811025
+  },
+  "test_prediction_preview": [
+    {
+      "smiles": "c1cc2ccc3cccc4ccc(c1)c2c34",
+      "true_log_solubility": -6.176,
+      "predicted_log_solubility": -5.5214947527920835
+    },
+    {
+      "smiles": "Cc1cc(=O)[nH]c(=S)[nH]1",
+      "true_log_solubility": -2.436,
+      "predicted_log_solubility": -0.8388317465448916
+    },
+    {
+      "smiles": "Oc1ccc(cc1)C2(OC(=O)c3ccccc23)c4ccc(O)cc4 ",
+      "true_log_solubility": -2.9,
+      "predicted_log_solubility": -3.9600988171368816
+    },
+    {
+      "smiles": "c1ccc2c(c1)cc3ccc4cccc5ccc2c3c45",
+      "true_log_solubility": -8.699,
+      "predicted_log_solubility": -6.196052399549872
+    },
+    {
+      "smiles": "C1=Cc2cccc3cccc1c23",
+      "true_log_solubility": -3.96,
+      "predicted_log_solubility": -5.641336106783479
+    },
+    {
+      "smiles": "CC1CO1",
+      "true_log_solubility": -0.5899999999999999,
+      "predicted_log_solubility": -2.774029628005876
+    },
+    {
+      "smiles": "CCN2c1ccccc1N(C)C(=S)c3cccnc23 ",
+      "true_log_solubility": -4.706,
+      "predicted_log_solubility": -4.47336758208628
+    },
+    {
+      "smiles": "CC12CCC3C(CCc4cc(O)ccc34)C2CCC1=O",
+      "true_log_solubility": -3.955,
+      "predicted_log_solubility": -4.176845211065478
+    },
+    {
+      "smiles": "Cn2cc(c1ccccc1)c(=O)c(c2)c3cccc(c3)C(F)(F)F",
+      "true_log_solubility": -4.445,
+      "predicted_log_solubility": -6.511283575248999
+    },
+    {
+      "smiles": "ClC(Cl)(Cl)C(NC=O)N1C=CN(C=C1)C(NC=O)C(Cl)(Cl)Cl ",
+      "true_log_solubility": -4.19,
+      "predicted_log_solubility": -3.5818415595858224
+    }
+  ],
+  "interpretation": {
+    "scope": "This is a first end-to-end learning baseline, not a tuned benchmark.",
+    "label_scale": "Evaluation uses the normalization transformer so MAE is reported on the original log-solubility scale.",
+    "next_step": "Compare the GraphConv baseline with the earlier ECFP/RDKit descriptor baselines before changing model settings."
+  }
+}

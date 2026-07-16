@@ -1,0 +1,99 @@
+{
+  "date": "2026-07-14",
+  "purpose": "Measure GraphConv baseline variation across controlled random seeds before model tuning or baseline claims.",
+  "backend": {
+    "deepchem_version": "2.8.0",
+    "tensorflow_version": "2.15.0",
+    "deterministic_tensorflow_ops_requested": true
+  },
+  "dataset": {
+    "loader": "dc.molnet.load_delaney",
+    "name": "Delaney / ESOL",
+    "task": "measured log solubility in mols per litre",
+    "featurizer": "GraphConv",
+    "splitter": "scaffold",
+    "transformers": [
+      "NormalizationTransformer"
+    ],
+    "samples": {
+      "train": 902,
+      "valid": 113,
+      "test": 113
+    }
+  },
+  "model": {
+    "class": "deepchem.models.GraphConvModel",
+    "graph_conv_layers": [
+      64,
+      64
+    ],
+    "dense_layer_size": 128,
+    "dropout": 0.0,
+    "batch_size": 100,
+    "learning_rate": 0.001,
+    "epochs": 20,
+    "seeds": [
+      7,
+      21,
+      42,
+      99,
+      123
+    ],
+    "model_directory": "one temporary directory per seed"
+  },
+  "per_seed": [
+    {
+      "seed": 7,
+      "train_mae": 0.8980891787835195,
+      "valid_mae": 1.3602390701937213,
+      "test_mae": 1.3516131655752874,
+      "valid_minus_train_mae": 0.4621498914102018,
+      "test_minus_train_mae": 0.453523986791768
+    },
+    {
+      "seed": 21,
+      "train_mae": 0.9354277255572152,
+      "valid_mae": 1.4576115195218007,
+      "test_mae": 1.2792867625245568,
+      "valid_minus_train_mae": 0.5221837939645855,
+      "test_minus_train_mae": 0.34385903696734155
+    },
+    {
+      "seed": 42,
+      "train_mae": 0.8585379811385015,
+      "valid_mae": 1.252582978797989,
+      "test_mae": 1.3326346155202045,
+      "valid_minus_train_mae": 0.3940449976594874,
+      "test_minus_train_mae": 0.4740966343817029
+    },
+    {
+      "seed": 99,
+      "train_mae": 0.8875007421572787,
+      "valid_mae": 1.3878471686252931,
+      "test_mae": 1.3839300312918852,
+      "valid_minus_train_mae": 0.5003464264680144,
+      "test_minus_train_mae": 0.4964292891346065
+    },
+    {
+      "seed": 123,
+      "train_mae": 1.0119329749795793,
+      "valid_mae": 1.147750146301346,
+      "test_mae": 1.2311862614304827,
+      "valid_minus_train_mae": 0.13581717132176663,
+      "test_minus_train_mae": 0.21925328645090336
+    }
+  ],
+  "aggregate": {
+    "train_mae_mean": 0.918297720523219,
+    "valid_mae_mean": 1.32120617668803,
+    "test_mae_mean": 1.3157301672684834,
+    "test_mae_sample_std": 0.060622531196466246,
+    "test_mae_min": 1.2311862614304827,
+    "test_mae_max": 1.3839300312918852,
+    "test_train_gap_mean": 0.39743244674526446
+  },
+  "interpretation": {
+    "main_takeaway": "Across five controlled runs, test MAE was 1.3157 \u00b1 0.0606 (sample standard deviation). This summarizes sensitivity to model randomness under this fixed setup.",
+    "comparison_caution": "Compare this distribution, rather than its best single run, with other baselines. A fair stronger conclusion would require repeated runs for every compared pipeline."
+  }
+}

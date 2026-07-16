@@ -1,0 +1,75 @@
+{
+  "date": "2026-07-15",
+  "purpose": "Document the frozen local molecular-property pipeline, its evidence, limitations, and permissible claims.",
+  "new_model_training_performed": false,
+  "new_test_predictions_computed": false,
+  "model_identity": {
+    "name": "Delaney descriptor Random Forest research candidate",
+    "status": "frozen for next independent evaluation; not externally validated",
+    "target": "measured log solubility in mols per litre (log S)",
+    "input": "one valid molecular SMILES per record",
+    "output": "predicted log S on the original measured log-solubility scale; report all five seed predictions or their mean and spread"
+  },
+  "intended_use": [
+    "Teaching and research demonstration of a reproducible molecular-property prediction workflow.",
+    "A single frozen candidate for a future, separately sourced, labeled external evaluation after the Day24 data audit.",
+    "Comparison of seed-level predictions and errors in the same measured log-solubility task definition."
+  ],
+  "out_of_scope_use": [
+    "Clinical, therapeutic, safety, regulatory, or patient-specific decision making.",
+    "A claim of accurate solubility prediction for arbitrary chemicals, drug-like libraries, or new chemical domains.",
+    "Selection of compounds for experiments without independent domain review and prospective validation.",
+    "A universal statement that RDKit descriptors or Random Forests are superior to graph neural networks."
+  ],
+  "frozen_implementation": {
+    "featurizer": "RDKitDescriptors",
+    "estimator": "RandomForestRegressor(n_estimators=100, n_jobs=-1)",
+    "seeds": [
+      7,
+      21,
+      42,
+      99,
+      123
+    ],
+    "nonfinite_descriptor_handling": "replace NaN, +inf, and -inf descriptor entries with 0.0 before fitting or predicting",
+    "metric": "mean absolute error on original measured log solubility in mols per litre",
+    "deepchem_version": "2.8.0",
+    "rdkit_version": "2025.03.6"
+  },
+  "historical_reference_performance": {
+    "dataset": "Delaney / ESOL with the historical scaffold split",
+    "test_status": "post-selection reference only; historical test split was inspected in prior lessons",
+    "descriptor_rf_test_mae_mean": 0.6888091367888748,
+    "descriptor_rf_test_mae_sample_std": 0.00818095801502576,
+    "graphconv_test_mae_mean": 1.2885107140016547,
+    "graphconv_test_mae_sample_std": 0.06329372518785097,
+    "descriptor_rf_validation_mae_mean": 0.6938075758112092,
+    "best_interior_descriptor_weight": 0.75,
+    "best_interior_validation_mae_mean": 0.729457516766832
+  },
+  "claims_supported": [
+    "Within this fixed Delaney/ESOL scaffold-split learning workflow, the repeated descriptor Random Forest reference had lower observed MAE than the tested GraphConv configuration.",
+    "The predefined validation-only linear blends did not improve on the Descriptor RF endpoint in this workflow.",
+    "The frozen descriptor-RF pipeline is the appropriate single candidate to carry into the next independent evaluation."
+  ],
+  "claims_not_supported": [
+    "The reported historical test MAE is a pristine unseen-test or external-validation result.",
+    "The model generalizes accurately to arbitrary new chemical spaces or solubility assays.",
+    "GraphConv, graph neural networks, or molecular ensembles are generally ineffective.",
+    "The output is sufficiently reliable for a real-world compound, therapeutic, or regulatory decision without independent review and validation."
+  ],
+  "limitations": [
+    "One small public dataset and one historical scaffold split; split-specific results may not transfer.",
+    "The validation split helped select dropout earlier, and the historical test split was viewed during the learning track.",
+    "Five seeds measure only part of the pipeline's stochastic variation; they do not establish population-level uncertainty.",
+    "No external labeled data, prospective experiment, or domain-shift evaluation has yet been performed.",
+    "Descriptor-RF predictions can be unreliable for structures or assay conditions unlike the development data."
+  ],
+  "external_evaluation_gate": [
+    "Use a separately sourced labeled dataset that was not used for training, feature choice, weight choice, seed choice, or model selection.",
+    "Before scoring, audit SMILES validity, target/units, missing labels, exact molecular overlap, and distribution or scaffold shift.",
+    "Refit only the frozen pipeline on the historical train+validation development data; do not fit any transformer or model on external labels.",
+    "Report all five seed-level MAEs in original units, their mean \u00b1 sample standard deviation and range, plus residuals and limitations.",
+    "If the external result motivates a change, regard that set as consumed and start a new development/validation cycle rather than tuning on it."
+  ]
+}
