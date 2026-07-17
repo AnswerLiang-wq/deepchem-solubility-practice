@@ -1,0 +1,114 @@
+{
+  "date": "2026-07-14",
+  "purpose": "Repeat the ECFP baseline before comparing model-pipeline distributions.",
+  "controlled_conditions": {
+    "dataset": "Delaney / ESOL",
+    "splitter": "scaffold",
+    "transformers": [
+      "NormalizationTransformer"
+    ],
+    "metric": "mean absolute error on original log-solubility scale",
+    "seeds": [
+      7,
+      21,
+      42,
+      99,
+      123
+    ]
+  },
+  "ecfp_random_forest": {
+    "feature_dimension": 1024,
+    "model": "RandomForestRegressor(n_estimators=100, n_jobs=-1)",
+    "per_seed": [
+      {
+        "seed": 7,
+        "train_mae": 0.3262321160490778,
+        "valid_mae": 1.393965940131648,
+        "test_mae": 1.3332899143712726,
+        "test_minus_train_mae": 1.0070577983221949
+      },
+      {
+        "seed": 21,
+        "train_mae": 0.3261153118554887,
+        "valid_mae": 1.414146244314191,
+        "test_mae": 1.3222757132321954,
+        "test_minus_train_mae": 0.9961604013767067
+      },
+      {
+        "seed": 42,
+        "train_mae": 0.327827299968632,
+        "valid_mae": 1.4075910873998176,
+        "test_mae": 1.311720210633516,
+        "test_minus_train_mae": 0.9838929106648839
+      },
+      {
+        "seed": 99,
+        "train_mae": 0.32361148995215194,
+        "valid_mae": 1.4038682808744845,
+        "test_mae": 1.299695473688062,
+        "test_minus_train_mae": 0.97608398373591
+      },
+      {
+        "seed": 123,
+        "train_mae": 0.3216002803171207,
+        "valid_mae": 1.3925161036598603,
+        "test_mae": 1.299422920890319,
+        "test_minus_train_mae": 0.9778226405731982
+      }
+    ],
+    "summary": {
+      "train_mae_mean": 0.3250772996284942,
+      "valid_mae_mean": 1.4024175312760003,
+      "test_mae_mean": 1.3132808465630732,
+      "test_mae_sample_std": 0.014665524756701569,
+      "test_mae_min": 1.299422920890319,
+      "test_mae_max": 1.3332899143712726,
+      "test_train_gap_mean": 0.9882035469345787
+    }
+  },
+  "pipeline_comparison": [
+    {
+      "pipeline": "ECFP + Random Forest (100 trees)",
+      "summary": {
+        "train_mae_mean": 0.3250772996284942,
+        "valid_mae_mean": 1.4024175312760003,
+        "test_mae_mean": 1.3132808465630732,
+        "test_mae_sample_std": 0.014665524756701569,
+        "test_mae_min": 1.299422920890319,
+        "test_mae_max": 1.3332899143712726,
+        "test_train_gap_mean": 0.9882035469345787
+      },
+      "source": "Day 18"
+    },
+    {
+      "pipeline": "RDKitDescriptors + Random Forest (100 trees)",
+      "summary": {
+        "train_mae_mean": 0.16120206682152544,
+        "valid_mae_mean": 0.6910910387413962,
+        "test_mae_mean": 0.688483093102964,
+        "test_mae_sample_std": 0.011487382583062434,
+        "test_mae_min": 0.6787098043264501,
+        "test_mae_max": 0.7024998023598822,
+        "test_train_gap_mean": 0.5272810262814385
+      },
+      "source": "Day 14"
+    },
+    {
+      "pipeline": "GraphConv (2\u00d764, 20 epochs)",
+      "summary": {
+        "train_mae_mean": 0.918297720523219,
+        "valid_mae_mean": 1.32120617668803,
+        "test_mae_mean": 1.3157301672684834,
+        "test_mae_sample_std": 0.060622531196466246,
+        "test_mae_min": 1.2311862614304827,
+        "test_mae_max": 1.3839300312918852,
+        "test_train_gap_mean": 0.39743244674526446
+      },
+      "source": "Day 17"
+    }
+  ],
+  "interpretation": {
+    "main_takeaway": "Within this fixed Delaney/ESOL scaffold-split exercise, RDKitDescriptors + Random Forest (100 trees) has the lowest repeated-run mean test MAE (0.6885). ECFP + Random Forest (1.3133 \u00b1 0.0147) and GraphConv (1.3157 \u00b1 0.0606) should be compared as distributions, not by their best individual run.",
+    "claim_boundary": "This comparison changes both representation and model family for GraphConv versus the Random Forest pipelines. It supports a local workflow choice for this dataset and setup, not a universal ranking of molecular representations or algorithms."
+  }
+}

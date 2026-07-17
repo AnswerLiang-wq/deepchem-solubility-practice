@@ -1,3 +1,22 @@
 __pycache__/
 *.py[cod]
+.DS_Store
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.env
+.env.*
+!.env.example
+
+# Downloaded datasets and generated DeepChem caches.
 data/
+
+# Local training artifacts and experiment-service output.
+models/
+checkpoints/
+*.ckpt*
+*.h5
+*.keras
+*.log
+wandb/

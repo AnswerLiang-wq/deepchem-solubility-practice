@@ -1,0 +1,276 @@
+{
+  "date": "2026-07-15",
+  "purpose": "Use validation data only to screen predeclared GraphConv/descriptor prediction weights after Day22 error-pattern analysis.",
+  "dataset": {
+    "name": "Delaney / ESOL",
+    "task": "measured log solubility in mols per litre",
+    "splitter": "scaffold",
+    "validation_set_size": 113,
+    "label_scale": "original log-solubility",
+    "test_used_for_weight_selection": false,
+    "test_predictions_computed": false,
+    "selection_context": "exploratory/post-hoc because validation was previously used in Day19"
+  },
+  "experimental_controls": {
+    "seeds": [
+      7,
+      21,
+      42,
+      99,
+      123
+    ],
+    "fixed": [
+      "same Delaney scaffold split and validation molecule order",
+      "same original-scale labels",
+      "same GraphConv architecture, dropout=0.2, batch size, learning rate, and epochs",
+      "same RDKitDescriptors featurizer and 100-tree Random Forest"
+    ],
+    "varied": "predeclared descriptor prediction weight and recorded model-fit seed",
+    "prediction_rule": "weight \u00d7 descriptor prediction + (1 - weight) \u00d7 GraphConv prediction",
+    "candidate_descriptor_weights": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ]
+  },
+  "backend": {
+    "deepchem_version": "2.8.0",
+    "tensorflow_version": "2.15.0",
+    "rdkit_version": "2025.03.6",
+    "deterministic_tensorflow_ops_requested": true
+  },
+  "per_seed": [
+    {
+      "seed": 7,
+      "graphconv_validation_mae": 1.114561231845516,
+      "descriptor_rf_validation_mae": 0.6936875516224187,
+      "candidate_validation_maes": [
+        {
+          "descriptor_weight": 0.0,
+          "validation_mae": 1.114561231845516
+        },
+        {
+          "descriptor_weight": 0.25,
+          "validation_mae": 0.9375599328204723
+        },
+        {
+          "descriptor_weight": 0.5,
+          "validation_mae": 0.7829506985472933
+        },
+        {
+          "descriptor_weight": 0.75,
+          "validation_mae": 0.6882217892423769
+        },
+        {
+          "descriptor_weight": 1.0,
+          "validation_mae": 0.6936875516224187
+        }
+      ]
+    },
+    {
+      "seed": 21,
+      "graphconv_validation_mae": 1.3872507441451354,
+      "descriptor_rf_validation_mae": 0.7004584070796458,
+      "candidate_validation_maes": [
+        {
+          "descriptor_weight": 0.0,
+          "validation_mae": 1.3872507441451354
+        },
+        {
+          "descriptor_weight": 0.25,
+          "validation_mae": 1.1525651493978977
+        },
+        {
+          "descriptor_weight": 0.5,
+          "validation_mae": 0.9285497605615282
+        },
+        {
+          "descriptor_weight": 0.75,
+          "validation_mae": 0.7528705345208186
+        },
+        {
+          "descriptor_weight": 1.0,
+          "validation_mae": 0.7004584070796458
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "graphconv_validation_mae": 1.3773267706359635,
+      "descriptor_rf_validation_mae": 0.6801513274336284,
+      "candidate_validation_maes": [
+        {
+          "descriptor_weight": 0.0,
+          "validation_mae": 1.3773267706359635
+        },
+        {
+          "descriptor_weight": 0.25,
+          "validation_mae": 1.118602815911831
+        },
+        {
+          "descriptor_weight": 0.5,
+          "validation_mae": 0.9039131683312219
+        },
+        {
+          "descriptor_weight": 0.75,
+          "validation_mae": 0.732080059742558
+        },
+        {
+          "descriptor_weight": 1.0,
+          "validation_mae": 0.6801513274336284
+        }
+      ]
+    },
+    {
+      "seed": 99,
+      "graphconv_validation_mae": 1.347752932217251,
+      "descriptor_rf_validation_mae": 0.705127873156342,
+      "candidate_validation_maes": [
+        {
+          "descriptor_weight": 0.0,
+          "validation_mae": 1.347752932217251
+        },
+        {
+          "descriptor_weight": 0.25,
+          "validation_mae": 1.11603278439666
+        },
+        {
+          "descriptor_weight": 0.5,
+          "validation_mae": 0.8990541538152469
+        },
+        {
+          "descriptor_weight": 0.75,
+          "validation_mae": 0.7458828958386052
+        },
+        {
+          "descriptor_weight": 1.0,
+          "validation_mae": 0.705127873156342
+        }
+      ]
+    },
+    {
+      "seed": 123,
+      "graphconv_validation_mae": 1.3468807923364046,
+      "descriptor_rf_validation_mae": 0.6896127197640118,
+      "candidate_validation_maes": [
+        {
+          "descriptor_weight": 0.0,
+          "validation_mae": 1.3468807923364046
+        },
+        {
+          "descriptor_weight": 0.25,
+          "validation_mae": 1.1062038335345241
+        },
+        {
+          "descriptor_weight": 0.5,
+          "validation_mae": 0.8894856871000728
+        },
+        {
+          "descriptor_weight": 0.75,
+          "validation_mae": 0.7282323044898018
+        },
+        {
+          "descriptor_weight": 1.0,
+          "validation_mae": 0.6896127197640118
+        }
+      ]
+    }
+  ],
+  "candidate_summary": [
+    {
+      "descriptor_weight": 0.0,
+      "description": "GraphConv only",
+      "validation_mae_mean": 1.314754494236054,
+      "validation_mae_sample_std": 0.11332402025844404,
+      "validation_mae_min": 1.114561231845516,
+      "validation_mae_max": 1.3872507441451354,
+      "seeds_better_than_both_components": 0,
+      "n_seeds": 5
+    },
+    {
+      "descriptor_weight": 0.25,
+      "description": "0.25 \u00d7 Descriptor RF + 0.75 \u00d7 GraphConv",
+      "validation_mae_mean": 1.086192903212277,
+      "validation_mae_sample_std": 0.08490920626449813,
+      "validation_mae_min": 0.9375599328204723,
+      "validation_mae_max": 1.1525651493978977,
+      "seeds_better_than_both_components": 0,
+      "n_seeds": 5
+    },
+    {
+      "descriptor_weight": 0.5,
+      "description": "0.50 \u00d7 Descriptor RF + 0.50 \u00d7 GraphConv",
+      "validation_mae_mean": 0.8807906936710725,
+      "validation_mae_sample_std": 0.056562794391820895,
+      "validation_mae_min": 0.7829506985472933,
+      "validation_mae_max": 0.9285497605615282,
+      "seeds_better_than_both_components": 0,
+      "n_seeds": 5
+    },
+    {
+      "descriptor_weight": 0.75,
+      "description": "0.75 \u00d7 Descriptor RF + 0.25 \u00d7 GraphConv",
+      "validation_mae_mean": 0.729457516766832,
+      "validation_mae_sample_std": 0.025133277637697602,
+      "validation_mae_min": 0.6882217892423769,
+      "validation_mae_max": 0.7528705345208186,
+      "seeds_better_than_both_components": 1,
+      "n_seeds": 5
+    },
+    {
+      "descriptor_weight": 1.0,
+      "description": "Descriptor RF only",
+      "validation_mae_mean": 0.6938075758112092,
+      "validation_mae_sample_std": 0.009701636863903629,
+      "validation_mae_min": 0.6801513274336284,
+      "validation_mae_max": 0.705127873156342,
+      "seeds_better_than_both_components": 0,
+      "n_seeds": 5
+    }
+  ],
+  "selection": {
+    "rule": "lowest mean validation MAE across matched seeds; exact ties break toward lower descriptor weight",
+    "selected_descriptor_weight": 1.0,
+    "selected_description": "Descriptor RF only",
+    "selected_validation_mae_mean": 0.6938075758112092,
+    "runner_up_descriptor_weight": 0.75,
+    "runner_up_validation_mae_mean": 0.729457516766832,
+    "margin_to_runner_up": 0.035649940955622794,
+    "selection_status": "no interior blend selected; a single component is preferred"
+  },
+  "per_seed_selected_summary": [
+    {
+      "seed": 7,
+      "graphconv_validation_mae": 1.114561231845516,
+      "descriptor_rf_validation_mae": 0.6936875516224187,
+      "selected_validation_mae": 0.6936875516224187
+    },
+    {
+      "seed": 21,
+      "graphconv_validation_mae": 1.3872507441451354,
+      "descriptor_rf_validation_mae": 0.7004584070796458,
+      "selected_validation_mae": 0.7004584070796458
+    },
+    {
+      "seed": 42,
+      "graphconv_validation_mae": 1.3773267706359635,
+      "descriptor_rf_validation_mae": 0.6801513274336284,
+      "selected_validation_mae": 0.6801513274336284
+    },
+    {
+      "seed": 99,
+      "graphconv_validation_mae": 1.347752932217251,
+      "descriptor_rf_validation_mae": 0.705127873156342,
+      "selected_validation_mae": 0.705127873156342
+    },
+    {
+      "seed": 123,
+      "graphconv_validation_mae": 1.3468807923364046,
+      "descriptor_rf_validation_mae": 0.6896127197640118,
+      "selected_validation_mae": 0.6896127197640118
+    }
+  ],
+  "interpretation": "The lowest mean validation MAE is an endpoint, so these predefined blends do not support adding the other model under this protocol. The selected rule has mean validation MAE 0.6938; the margin to the runner-up predefined rule is 0.0356. This uses no test predictions or metrics, but its reuse of an earlier validation split and the small five-seed experiment mean it should be treated as a learning-track selection exercise, not a final generalization or ensemble claim."
+}

@@ -15,8 +15,8 @@
     "tasks": [
       "measured log solubility in mols per litre"
     ],
-    "data_dir": "/Users/liangchenyu/Documents/\u672a\u6765\u89c4\u5212/DeepChem/data/raw/day08_delaney",
-    "save_dir": "/Users/liangchenyu/Documents/\u672a\u6765\u89c4\u5212/DeepChem/data/processed/day08_delaney"
+    "data_dir": "data/raw/day08_delaney",
+    "save_dir": "data/processed/day08_delaney"
   },
   "splits": {
     "train": {

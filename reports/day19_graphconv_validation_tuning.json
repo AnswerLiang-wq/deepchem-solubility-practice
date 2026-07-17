@@ -1,0 +1,122 @@
+{
+  "date": "2026-07-14",
+  "purpose": "Use validation data only to screen one GraphConv regularization hyperparameter.",
+  "backend": {
+    "deepchem_version": "2.8.0",
+    "tensorflow_version": "2.15.0",
+    "deterministic_tensorflow_ops_requested": true
+  },
+  "dataset": {
+    "name": "Delaney / ESOL",
+    "task": "measured log solubility in mols per litre",
+    "featurizer": "GraphConv",
+    "splitter": "scaffold",
+    "transformers": [
+      "NormalizationTransformer"
+    ],
+    "samples_used": {
+      "train": 902,
+      "valid": 113
+    },
+    "test_used_for_selection": false
+  },
+  "fixed_model_config": {
+    "graph_conv_layers": [
+      64,
+      64
+    ],
+    "dense_layer_size": 128,
+    "batch_size": 100,
+    "learning_rate": 0.001,
+    "epochs": 20
+  },
+  "seeds": [
+    7,
+    42
+  ],
+  "candidates": [
+    {
+      "dropout": 0.0,
+      "trials": [
+        {
+          "seed": 7,
+          "train_mae": 0.8980891787835195,
+          "valid_mae": 1.3602390701937213,
+          "valid_minus_train_mae": 0.4621498914102018
+        },
+        {
+          "seed": 42,
+          "train_mae": 0.8585379811385015,
+          "valid_mae": 1.252582978797989,
+          "valid_minus_train_mae": 0.3940449976594874
+        }
+      ],
+      "train_mae_mean": 0.8783135799610104,
+      "valid_mae_mean": 1.3064110244958551,
+      "valid_mae_sample_std": 0.07612435226196103,
+      "valid_mae_min": 1.252582978797989,
+      "valid_mae_max": 1.3602390701937213,
+      "valid_train_gap_mean": 0.4280974445348446
+    },
+    {
+      "dropout": 0.1,
+      "trials": [
+        {
+          "seed": 7,
+          "train_mae": 0.8859793323465882,
+          "valid_mae": 1.37549818936418,
+          "valid_minus_train_mae": 0.4895188570175918
+        },
+        {
+          "seed": 42,
+          "train_mae": 0.8799292768407924,
+          "valid_mae": 1.165695930875755,
+          "valid_minus_train_mae": 0.2857666540349627
+        }
+      ],
+      "train_mae_mean": 0.8829543045936903,
+      "valid_mae_mean": 1.2705970601199676,
+      "valid_mae_sample_std": 0.14835259968541817,
+      "valid_mae_min": 1.165695930875755,
+      "valid_mae_max": 1.37549818936418,
+      "valid_train_gap_mean": 0.38764275552627725
+    },
+    {
+      "dropout": 0.2,
+      "trials": [
+        {
+          "seed": 7,
+          "train_mae": 0.9881506959190267,
+          "valid_mae": 1.114561231845516,
+          "valid_minus_train_mae": 0.12641053592648932
+        },
+        {
+          "seed": 42,
+          "train_mae": 1.0716282877475012,
+          "valid_mae": 1.3773267706359635,
+          "valid_minus_train_mae": 0.30569848288846235
+        }
+      ],
+      "train_mae_mean": 1.029889491833264,
+      "valid_mae_mean": 1.2459440012407397,
+      "valid_mae_sample_std": 0.18580329434086224,
+      "valid_mae_min": 1.114561231845516,
+      "valid_mae_max": 1.3773267706359635,
+      "valid_train_gap_mean": 0.21605450940747584
+    }
+  ],
+  "selection": {
+    "dropout": 0.2,
+    "seeds": [
+      7,
+      42
+    ],
+    "valid_mae_mean": 1.2459440012407397,
+    "valid_mae_sample_std": 0.18580329434086224,
+    "runner_up_dropout": 0.1,
+    "margin_to_runner_up": 0.024653058879227974,
+    "selection_status": "provisional: the mean advantage is smaller than the observed seed variation",
+    "rule": "lowest mean validation MAE"
+  },
+  "interpretation": "Dropout 0.2 has the lowest mean validation MAE in this small two-seed screen. Its 0.0247 advantage over dropout 0.1 is smaller than the observed seed variation, so it is only a provisional candidate for later held-out test evaluation, not established improvement."
+}

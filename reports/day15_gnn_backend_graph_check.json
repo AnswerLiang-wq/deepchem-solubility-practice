@@ -1,0 +1,1277 @@
+{
+  "date": "2026-07-12",
+  "purpose": "Check GNN backend availability and DeepChem graph dataset integrity before training.",
+  "dataset": {
+    "loader": "dc.molnet.load_delaney",
+    "name": "Delaney / ESOL",
+    "tasks": [
+      "measured log solubility in mols per litre"
+    ],
+    "featurizer": "GraphConv",
+    "splitter": "scaffold",
+    "transformers": [
+      "NormalizationTransformer"
+    ]
+  },
+  "backend": {
+    "deepchem_version": "2.8.0",
+    "optional_backends": {
+      "tensorflow": {
+        "available": true,
+        "version": "2.15.0",
+        "error": null
+      },
+      "torch": {
+        "available": false,
+        "version": null,
+        "error": "ModuleNotFoundError: No module named 'torch'"
+      },
+      "torch_geometric": {
+        "available": false,
+        "version": null,
+        "error": "ModuleNotFoundError: No module named 'torch_geometric'"
+      },
+      "dgl": {
+        "available": false,
+        "version": null,
+        "error": "ModuleNotFoundError: No module named 'dgl'"
+      },
+      "jax": {
+        "available": false,
+        "version": null,
+        "error": "ModuleNotFoundError: No module named 'jax'"
+      }
+    },
+    "graph_conv_model": {
+      "available": true,
+      "error": null
+    },
+    "backend_ready_for_graphconv": true
+  },
+  "splits": {
+    "train": {
+      "name": "train",
+      "n_samples": 902,
+      "X_shape": [
+        902
+      ],
+      "y_shape": [
+        902,
+        1
+      ],
+      "w_shape": [
+        902,
+        1
+      ],
+      "ids_shape": [
+        902
+      ],
+      "alignment": {
+        "X": true,
+        "y": true,
+        "w": true,
+        "ids": true
+      },
+      "graph_types": [
+        "deepchem.feat.mol_graphs.ConvMol"
+      ],
+      "node_feature_dims": [
+        75
+      ],
+      "edge_feature_dims": [],
+      "node_count_range": [
+        1,
+        55
+      ],
+      "edge_count_range": [
+        0,
+        124
+      ],
+      "graph_records_preview": [
+        {
+          "id": "CC(C)=CCCC(C)=CC(=O)",
+          "graph_type": "deepchem.feat.mol_graphs.ConvMol",
+          "representation": "degree-bucket adjacency lists",
+          "num_nodes": 11,
+          "num_directed_adjacency_entries": 20,
+          "node_features_shape": [
+            11,
+            75
+          ],
+          "node_feature_dim": 75,
+          "degree_range": [
+            0,
+            10
+          ],
+          "degree_bucket_shapes": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              0,
+              10
+            ]
+          ],
+          "checks": {
+            "atom_feature_rows_match_num_atoms": true,
+            "degree_list_matches_num_atoms": true,
+            "degree_adjacency_buckets_match_degree_range": true,
+            "adjacency_indices_in_bounds": true,
+            "atom_features_finite": true,
+            "adjacency_values_integer": true
+          },
+          "graph_ok": true
+        },
+        {
+          "id": "CCCC=C",
+          "graph_type": "deepchem.feat.mol_graphs.ConvMol",
+          "representation": "degree-bucket adjacency lists",
+          "num_nodes": 5,
+          "num_directed_adjacency_entries": 8,
+          "node_features_shape": [
+            5,
+            75
+          ],
+          "node_feature_dim": 75,
+          "degree_range": [
+            0,
+            10
+          ],
+          "degree_bucket_shapes": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              0,
+              10
+            ]
+          ],
+          "checks": {
+            "atom_feature_rows_match_num_atoms": true,
+            "degree_list_matches_num_atoms": true,
+            "degree_adjacency_buckets_match_degree_range": true,
+            "adjacency_indices_in_bounds": true,
+            "atom_features_finite": true,
+            "adjacency_values_integer": true
+          },
+          "graph_ok": true
+        },
+        {
+          "id": "CCCCCCCCCCCCCC",
+          "graph_type": "deepchem.feat.mol_graphs.ConvMol",
+          "representation": "degree-bucket adjacency lists",
+          "num_nodes": 14,
+          "num_directed_adjacency_entries": 26,
+          "node_features_shape": [
+            14,
+            75
+          ],
+          "node_feature_dim": 75,
+          "degree_range": [
+            0,
+            10
+          ],
+          "degree_bucket_shapes": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              12,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              0,
+              10
+            ]
+          ],
+          "checks": {
+            "atom_feature_rows_match_num_atoms": true,
+            "degree_list_matches_num_atoms": true,
+            "degree_adjacency_buckets_match_degree_range": true,
+            "adjacency_indices_in_bounds": true,
+            "atom_features_finite": true,
+            "adjacency_values_integer": true
+          },
+          "graph_ok": true
+        },
+        {
+          "id": "CC(C)Cl",
+          "graph_type": "deepchem.feat.mol_graphs.ConvMol",
+          "representation": "degree-bucket adjacency lists",
+          "num_nodes": 4,
+          "num_directed_adjacency_entries": 6,
+          "node_features_shape": [
+            4,
+            75
+          ],
+          "node_feature_dim": 75,
+          "degree_range": [
+            0,
+            10
+          ],
+          "degree_bucket_shapes": [
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              0,
+              10
+            ]
+          ],
+          "checks": {
+            "atom_feature_rows_match_num_atoms": true,
+            "degree_list_matches_num_atoms": true,
+            "degree_adjacency_buckets_match_degree_range": true,
+            "adjacency_indices_in_bounds": true,
+            "atom_features_finite": true,
+            "adjacency_values_integer": true
+          },
+          "graph_ok": true
+        },
+        {
+          "id": "CCC(C)CO",
+          "graph_type": "deepchem.feat.mol_graphs.ConvMol",
+          "representation": "degree-bucket adjacency lists",
+          "num_nodes": 6,
+          "num_directed_adjacency_entries": 10,
+          "node_features_shape": [
+            6,
+            75
+          ],
+          "node_feature_dim": 75,
+          "degree_range": [
+            0,
+            10
+          ],
+          "degree_bucket_shapes": [
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              0,
+              10
+            ]
+          ],
+          "checks": {
+            "atom_feature_rows_match_num_atoms": true,
+            "degree_list_matches_num_atoms": true,
+            "degree_adjacency_buckets_match_degree_range": true,
+            "adjacency_indices_in_bounds": true,
+            "atom_features_finite": true,
+            "adjacency_values_integer": true
+          },
+          "graph_ok": true
+        }
+      ],
+      "structural_checks": {
+        "all_items_are_graph_data_like": true,
+        "graph_types_consistent": true,
+        "node_feature_dims_consistent": true,
+        "edge_feature_dims_consistent": true,
+        "sample_graphs_pass_checks": true
+      },
+      "split_ok": true
+    },
+    "valid": {
+      "name": "valid",
+      "n_samples": 113,
+      "X_shape": [
+        113
+      ],
+      "y_shape": [
+        113,
+        1
+      ],
+      "w_shape": [
+        113,
+        1
+      ],
+      "ids_shape": [
+        113
+      ],
+      "alignment": {
+        "X": true,
+        "y": true,
+        "w": true,
+        "ids": true
+      },
+      "graph_types": [
+        "deepchem.feat.mol_graphs.ConvMol"
+      ],
+      "node_feature_dims": [
+        75
+      ],
+      "edge_feature_dims": [],
+      "node_count_range": [
+        5,
+        39
+      ],
+      "edge_count_range": [
+        10,
+        90
+      ],
+      "graph_records_preview": [
+        {
+          "id": "Nc1ncnc2nc[nH]c12 ",
+          "graph_type": "deepchem.feat.mol_graphs.ConvMol",
+          "representation": "degree-bucket adjacency lists",
+          "num_nodes": 10,
+          "num_directed_adjacency_entries": 22,
+          "node_features_shape": [
+            10,
+            75
+          ],
+          "node_feature_dim": 75,
+          "degree_range": [
+            0,
+            10
+          ],
+          "degree_bucket_shapes": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              6,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              0,
+              10
+            ]
+          ],
+          "checks": {
+            "atom_feature_rows_match_num_atoms": true,
+            "degree_list_matches_num_atoms": true,
+            "degree_adjacency_buckets_match_degree_range": true,
+            "adjacency_indices_in_bounds": true,
+            "atom_features_finite": true,
+            "adjacency_values_integer": true
+          },
+          "graph_ok": true
+        },
+        {
+          "id": "Nc1nc(O)nc2nc[nH]c12 ",
+          "graph_type": "deepchem.feat.mol_graphs.ConvMol",
+          "representation": "degree-bucket adjacency lists",
+          "num_nodes": 11,
+          "num_directed_adjacency_entries": 24,
+          "node_features_shape": [
+            11,
+            75
+          ],
+          "node_feature_dim": 75,
+          "degree_range": [
+            0,
+            10
+          ],
+          "degree_bucket_shapes": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              0,
+              10
+            ]
+          ],
+          "checks": {
+            "atom_feature_rows_match_num_atoms": true,
+            "degree_list_matches_num_atoms": true,
+            "degree_adjacency_buckets_match_degree_range": true,
+            "adjacency_indices_in_bounds": true,
+            "atom_features_finite": true,
+            "adjacency_values_integer": true
+          },
+          "graph_ok": true
+        },
+        {
+          "id": "Fc1cccc(F)c1C(=O)NC(=O)Nc2cc(Cl)c(F)c(Cl)c2F ",
+          "graph_type": "deepchem.feat.mol_graphs.ConvMol",
+          "representation": "degree-bucket adjacency lists",
+          "num_nodes": 24,
+          "num_directed_adjacency_entries": 50,
+          "node_features_shape": [
+            24,
+            75
+          ],
+          "node_feature_dim": 75,
+          "degree_range": [
+            0,
+            10
+          ],
+          "degree_bucket_shapes": [
+            [
+              0,
+              0
+            ],
+            [
+              8,
+              1
+            ],
+            [
+              6,
+              2
+            ],
+            [
+              10,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              0,
+              10
+            ]
+          ],
+          "checks": {
+            "atom_feature_rows_match_num_atoms": true,
+            "degree_list_matches_num_atoms": true,
+            "degree_adjacency_buckets_match_degree_range": true,
+            "adjacency_indices_in_bounds": true,
+            "atom_features_finite": true,
+            "adjacency_values_integer": true
+          },
+          "graph_ok": true
+        },
+        {
+          "id": "Fc1cccc(F)c1C(=O)NC(=O)Nc2ccc(Cl)cc2",
+          "graph_type": "deepchem.feat.mol_graphs.ConvMol",
+          "representation": "degree-bucket adjacency lists",
+          "num_nodes": 21,
+          "num_directed_adjacency_entries": 44,
+          "node_features_shape": [
+            21,
+            75
+          ],
+          "node_feature_dim": 75,
+          "degree_range": [
+            0,
+            10
+          ],
+          "degree_bucket_shapes": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              9,
+              2
+            ],
+            [
+              7,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              0,
+              10
+            ]
+          ],
+          "checks": {
+            "atom_feature_rows_match_num_atoms": true,
+            "degree_list_matches_num_atoms": true,
+            "degree_adjacency_buckets_match_degree_range": true,
+            "adjacency_indices_in_bounds": true,
+            "atom_features_finite": true,
+            "adjacency_values_integer": true
+          },
+          "graph_ok": true
+        },
+        {
+          "id": "CC(=O)OC3(CCC4C2C=C(C)C1=CC(=O)CCC1(C)C2CCC34C)C(C)=O ",
+          "graph_type": "deepchem.feat.mol_graphs.ConvMol",
+          "representation": "degree-bucket adjacency lists",
+          "num_nodes": 28,
+          "num_directed_adjacency_entries": 62,
+          "node_features_shape": [
+            28,
+            75
+          ],
+          "node_feature_dim": 75,
+          "degree_range": [
+            0,
+            10
+          ],
+          "degree_bucket_shapes": [
+            [
+              0,
+              0
+            ],
+            [
+              8,
+              1
+            ],
+            [
+              9,
+              2
+            ],
+            [
+              8,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              0,
+              10
+            ]
+          ],
+          "checks": {
+            "atom_feature_rows_match_num_atoms": true,
+            "degree_list_matches_num_atoms": true,
+            "degree_adjacency_buckets_match_degree_range": true,
+            "adjacency_indices_in_bounds": true,
+            "atom_features_finite": true,
+            "adjacency_values_integer": true
+          },
+          "graph_ok": true
+        }
+      ],
+      "structural_checks": {
+        "all_items_are_graph_data_like": true,
+        "graph_types_consistent": true,
+        "node_feature_dims_consistent": true,
+        "edge_feature_dims_consistent": true,
+        "sample_graphs_pass_checks": true
+      },
+      "split_ok": true
+    },
+    "test": {
+      "name": "test",
+      "n_samples": 113,
+      "X_shape": [
+        113
+      ],
+      "y_shape": [
+        113,
+        1
+      ],
+      "w_shape": [
+        113,
+        1
+      ],
+      "ids_shape": [
+        113
+      ],
+      "alignment": {
+        "X": true,
+        "y": true,
+        "w": true,
+        "ids": true
+      },
+      "graph_types": [
+        "deepchem.feat.mol_graphs.ConvMol"
+      ],
+      "node_feature_dims": [
+        75
+      ],
+      "edge_feature_dims": [],
+      "node_count_range": [
+        4,
+        42
+      ],
+      "edge_count_range": [
+        8,
+        96
+      ],
+      "graph_records_preview": [
+        {
+          "id": "c1cc2ccc3cccc4ccc(c1)c2c34",
+          "graph_type": "deepchem.feat.mol_graphs.ConvMol",
+          "representation": "degree-bucket adjacency lists",
+          "num_nodes": 16,
+          "num_directed_adjacency_entries": 38,
+          "node_features_shape": [
+            16,
+            75
+          ],
+          "node_feature_dim": 75,
+          "degree_range": [
+            0,
+            10
+          ],
+          "degree_bucket_shapes": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              10,
+              2
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              0,
+              10
+            ]
+          ],
+          "checks": {
+            "atom_feature_rows_match_num_atoms": true,
+            "degree_list_matches_num_atoms": true,
+            "degree_adjacency_buckets_match_degree_range": true,
+            "adjacency_indices_in_bounds": true,
+            "atom_features_finite": true,
+            "adjacency_values_integer": true
+          },
+          "graph_ok": true
+        },
+        {
+          "id": "Cc1cc(=O)[nH]c(=S)[nH]1",
+          "graph_type": "deepchem.feat.mol_graphs.ConvMol",
+          "representation": "degree-bucket adjacency lists",
+          "num_nodes": 9,
+          "num_directed_adjacency_entries": 18,
+          "node_features_shape": [
+            9,
+            75
+          ],
+          "node_feature_dim": 75,
+          "degree_range": [
+            0,
+            10
+          ],
+          "degree_bucket_shapes": [
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              0,
+              10
+            ]
+          ],
+          "checks": {
+            "atom_feature_rows_match_num_atoms": true,
+            "degree_list_matches_num_atoms": true,
+            "degree_adjacency_buckets_match_degree_range": true,
+            "adjacency_indices_in_bounds": true,
+            "atom_features_finite": true,
+            "adjacency_values_integer": true
+          },
+          "graph_ok": true
+        },
+        {
+          "id": "Oc1ccc(cc1)C2(OC(=O)c3ccccc23)c4ccc(O)cc4 ",
+          "graph_type": "deepchem.feat.mol_graphs.ConvMol",
+          "representation": "degree-bucket adjacency lists",
+          "num_nodes": 24,
+          "num_directed_adjacency_entries": 54,
+          "node_features_shape": [
+            24,
+            75
+          ],
+          "node_feature_dim": 75,
+          "degree_range": [
+            0,
+            10
+          ],
+          "degree_bucket_shapes": [
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              13,
+              2
+            ],
+            [
+              7,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              0,
+              10
+            ]
+          ],
+          "checks": {
+            "atom_feature_rows_match_num_atoms": true,
+            "degree_list_matches_num_atoms": true,
+            "degree_adjacency_buckets_match_degree_range": true,
+            "adjacency_indices_in_bounds": true,
+            "atom_features_finite": true,
+            "adjacency_values_integer": true
+          },
+          "graph_ok": true
+        },
+        {
+          "id": "c1ccc2c(c1)cc3ccc4cccc5ccc2c3c45",
+          "graph_type": "deepchem.feat.mol_graphs.ConvMol",
+          "representation": "degree-bucket adjacency lists",
+          "num_nodes": 20,
+          "num_directed_adjacency_entries": 48,
+          "node_features_shape": [
+            20,
+            75
+          ],
+          "node_feature_dim": 75,
+          "degree_range": [
+            0,
+            10
+          ],
+          "degree_bucket_shapes": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              12,
+              2
+            ],
+            [
+              8,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              0,
+              10
+            ]
+          ],
+          "checks": {
+            "atom_feature_rows_match_num_atoms": true,
+            "degree_list_matches_num_atoms": true,
+            "degree_adjacency_buckets_match_degree_range": true,
+            "adjacency_indices_in_bounds": true,
+            "atom_features_finite": true,
+            "adjacency_values_integer": true
+          },
+          "graph_ok": true
+        },
+        {
+          "id": "C1=Cc2cccc3cccc1c23",
+          "graph_type": "deepchem.feat.mol_graphs.ConvMol",
+          "representation": "degree-bucket adjacency lists",
+          "num_nodes": 12,
+          "num_directed_adjacency_entries": 28,
+          "node_features_shape": [
+            12,
+            75
+          ],
+          "node_feature_dim": 75,
+          "degree_range": [
+            0,
+            10
+          ],
+          "degree_bucket_shapes": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              8,
+              2
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              0,
+              10
+            ]
+          ],
+          "checks": {
+            "atom_feature_rows_match_num_atoms": true,
+            "degree_list_matches_num_atoms": true,
+            "degree_adjacency_buckets_match_degree_range": true,
+            "adjacency_indices_in_bounds": true,
+            "atom_features_finite": true,
+            "adjacency_values_integer": true
+          },
+          "graph_ok": true
+        }
+      ],
+      "structural_checks": {
+        "all_items_are_graph_data_like": true,
+        "graph_types_consistent": true,
+        "node_feature_dims_consistent": true,
+        "edge_feature_dims_consistent": true,
+        "sample_graphs_pass_checks": true
+      },
+      "split_ok": true
+    }
+  },
+  "checks": {
+    "task_defined": true,
+    "three_splits_present": true,
+    "all_splits_ok": true,
+    "graph_data_ready": true,
+    "training_ready": true
+  },
+  "interpretation": {
+    "graph_data": "Graph objects are checked independently from the neural-network backend.",
+    "backend": "GraphConvModel in DeepChem 2.8.0 requires a usable TensorFlow installation.",
+    "next_step": "Install or repair one supported backend, rerun this check, then train the smallest GraphConv baseline."
+  }
+}

@@ -154,8 +154,8 @@ def main() -> int:
             "splitter": "scaffold",
             "transformers": [transformer.__class__.__name__ for transformer in transformers],
             "tasks": list(tasks),
-            "data_dir": str(data_dir),
-            "save_dir": str(save_dir),
+            "data_dir": str(data_dir.relative_to(project_dir)),
+            "save_dir": str(save_dir.relative_to(project_dir)),
         },
         "splits": {
             "train": dataset_summary("train", train_dataset, transformers),
